@@ -1,0 +1,102 @@
+@model Gorusme
+@{
+    var duzenlenebilir = ViewData["Duzenlenebilir"] is true;
+    var (sinif, veri) = Model.Durum switch
+    {
+        GorusmeDurumu.Planlandi => ("planli", "planli"),
+        GorusmeDurumu.Tamamlandi => ("tamamlandi", "tamamlandi"),
+        _ => ("iptal", "iptal"),
+    };
+    var kalanGun = (Model.Tarih.Date - DateTime.Today).Days;
+    var gecikmis = Model.Durum == GorusmeDurumu.Planlandi && kalanGun < 0;
+}
+
+<div class="gorusme-karti gorusme-@sinif@(gecikmis ? " gecikmis" : "")" data-durum="@veri">
+    <div class="gorusme-tarih" aria-hidden="true">
+        <div class="gun">@Model.Tarih.ToString("dd")</div>
+        <div class="ay">@Model.Tarih.ToString("MMM")</div>
+        <div class="saat">@Model.Tarih.ToString("HH:mm")</div>
+    </div>
+
+    <div class="gorusme-icerik">
+        <div class="gorusme-ust">
+            <div class="gorusme-baslik">
+                <h3>@Model.Konu</h3>
+                @Gorunum.DurumRozeti(Model.Durum)
+            </div>
+
+            @if (duzenlenebilir)
+            {
+                <div class="gorusme-eylemler">
+                    @if (Model.Durum == GorusmeDurumu.Planlandi)
+                    {
+                        <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@Model.Id" asp-route-tamamla="true" asp-route-donus="ogrenci" class="btn btn-sm btn-primary" title="Görüşmeyi tamamla ve not gir"><i class="bi bi-check2"></i><span class="metin"> Tamamla</span></a>
+                    }
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Diğer işlemler" title="Diğer işlemler">
+                            <i class="bi bi-three-dots"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li>
+                                <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@Model.Id" asp-route-donus="ogrenci" class="dropdown-item"><i class="bi bi-pencil me-2"></i>Düzenle</a>
+                            </li>
+                            @if (Model.Durum == GorusmeDurumu.Planlandi)
+                            {
+                                <li>
+                                    <form asp-controller="Gorusme" asp-action="IptalEt" asp-route-id="@Model.Id" asp-route-donus="ogrenci" method="post" data-onay="@Model.Tarih.ToString("dd MMMM HH:mm") görüşmesi iptal edilsin mi?">
+                                        <button type="submit" class="dropdown-item"><i class="bi bi-x-circle me-2"></i>İptal et</button>
+                                    </form>
+                                </li>
+                            }
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <form asp-controller="Gorusme" asp-action="Sil" asp-route-id="@Model.Id" asp-route-donus="ogrenci" method="post" data-onay="Bu görüşme kaydı kalıcı olarak silinsin mi?">
+                                    <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i>Sil</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="gorusme-meta">
+            <span><i class="bi bi-calendar3"></i> @Model.Tarih.ToString("dddd, d MMMM yyyy")</span>
+            @if (!string.IsNullOrWhiteSpace(Model.Yer))
+            {
+                @if (Model.YerLinkMi)
+                {
+                    <a href="@Model.Yer" target="_blank" rel="noopener" class="yer-cip"><i class="bi bi-camera-video"></i> Çevrim içi görüşme</a>
+                }
+                else
+                {
+                    <span class="yer-cip"><i class="bi bi-geo-alt"></i> @Model.Yer</span>
+                }
+            }
+            <span><i class="bi bi-person-badge"></i> @(Model.Danisman?.GorunenAd ?? "Eski danışman")</span>
+            @if (Model.Durum == GorusmeDurumu.Planlandi)
+            {
+                @if (kalanGun < 0)
+                {
+                    <span class="kalan gecti"><i class="bi bi-exclamation-circle"></i> Tarihi geçti, tamamlanmadı</span>
+                }
+                else
+                {
+                    <span class="kalan"><i class="bi bi-hourglass-split"></i> @(kalanGun == 0 ? "Bugün" : kalanGun == 1 ? "Yarın" : $"{kalanGun} gün sonra")</span>
+                }
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Not))
+        {
+            <div class="gorusme-not">
+                <i class="bi bi-quote" aria-hidden="true"></i>
+                <p>@Model.Not</p>
+            </div>
+        }
+        else if (Model.Durum == GorusmeDurumu.Tamamlandi)
+        {
+            <div class="gorusme-not bos"><p>Görüşme notu girilmemiş.</p></div>
+        }
+    </div>
+</div>

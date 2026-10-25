@@ -1,4 +1,5 @@
 @using System.Text.Json
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
 @model OgrenciDetayModel
 @{
     var o = Model.Ogrenci;
@@ -191,9 +192,9 @@
 
     @* Görüşmeler *@
     <div class="tab-pane fade" id="gorusmeler" role="tabpanel">
-        <div class="kart">
-            <div class="kart-baslik">
-                <h2>Görüşme geçmişi</h2>
+        <div class="kart" data-gorusme-filtre>
+            <div class="kart-baslik flex-wrap">
+                <h2>Görüşmeler</h2>
                 @if (Model.GorusmeDuzenlenebilir)
                 {
                     <a asp-controller="Gorusme" asp-action="Ekle" asp-route-ogrenciId="@o.Id" asp-route-donus="ogrenci" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Yeni görüşme</a>
@@ -201,60 +202,45 @@
             </div>
             @if (gorusmeler.Count == 0)
             {
-                <div class="bos-durum"><i class="bi bi-chat-square"></i><p>Görüşme kaydı yok.</p></div>
+                <div class="bos-durum">
+                    <i class="bi bi-chat-square"></i>
+                    <p>@(Model.GorusmeDuzenlenebilir ? "Bu öğrenciyle henüz görüşme yok. \"Yeni görüşme\" ile ilk görüşmeyi planlayabilirsiniz." : "Görüşme kaydı yok.")</p>
+                </div>
             }
             else
             {
-                <div class="zaman-cizelgesi">
-                    @foreach (var g in gorusmeler)
-                    {
-                        <div class="zaman-ogesi@(g.Durum == GorusmeDurumu.Planlandi ? " planli" : g.Durum == GorusmeDurumu.IptalEdildi ? " iptal" : "")">
-                            <div class="d-flex flex-wrap justify-content-between gap-2">
-                                <div>
-                                    <div class="tarih">
-                                        <i class="bi bi-calendar3"></i> @g.Tarih.ToString("dd MMMM yyyy, HH:mm") · @(g.Danisman?.GorunenAd ?? "Eski danışman")
-                                        @if (!string.IsNullOrWhiteSpace(g.Yer))
-                                        {
-                                            <span>·</span>
-                                            @if (g.YerLinkMi)
-                                            {
-                                                <a href="@g.Yer" target="_blank" rel="noopener"><i class="bi bi-camera-video"></i> Çevrim içi</a>
-                                            }
-                                            else
-                                            {
-                                                <span><i class="bi bi-geo-alt"></i> @g.Yer</span>
-                                            }
-                                        }
-                                    </div>
-                                    <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
-                                        <span class="fw-semibold">@g.Konu</span>
-                                        @Gorunum.DurumRozeti(g.Durum)
-                                    </div>
-                                </div>
-                                @if (Model.GorusmeDuzenlenebilir)
-                                {
-                                    <div class="text-nowrap">
-                                        @if (g.Durum == GorusmeDurumu.Planlandi)
-                                        {
-                                            <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@g.Id" asp-route-tamamla="true" asp-route-donus="ogrenci" class="btn btn-sm btn-primary" title="Görüşmeyi tamamla ve not gir"><i class="bi bi-check2"></i> Tamamla</a>
-                                            <form asp-controller="Gorusme" asp-action="IptalEt" asp-route-id="@g.Id" asp-route-donus="ogrenci" method="post" class="d-inline" data-onay="Bu görüşme iptal edilsin mi?">
-                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="İptal et" aria-label="İptal et"><i class="bi bi-x-lg"></i></button>
-                                            </form>
-                                        }
-                                        <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@g.Id" asp-route-donus="ogrenci" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
-                                        <form asp-controller="Gorusme" asp-action="Sil" asp-route-id="@g.Id" asp-route-donus="ogrenci" method="post" class="d-inline" data-onay="Bu görüşme kaydı silinsin mi?">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
-                                        </form>
-                                    </div>
-                                }
-                            </div>
-                            @if (!string.IsNullOrWhiteSpace(g.Not))
-                            {
-                                <p class="gorusme-notu">@g.Not</p>
-                            }
-                        </div>
-                    }
+                var planlanan = gorusmeler.Where(g => g.Durum == GorusmeDurumu.Planlandi).OrderBy(g => g.Tarih).ToList();
+                var gecmis = gorusmeler.Where(g => g.Durum != GorusmeDurumu.Planlandi).OrderByDescending(g => g.Tarih).ToList();
+                var kartVerisi = new ViewDataDictionary(ViewData) { ["Duzenlenebilir"] = Model.GorusmeDuzenlenebilir };
+
+                <div class="filtre-cipleri" role="group" aria-label="Görüşmeleri filtrele">
+                    <button type="button" class="filtre-cip aktif" data-filtre="tumu">Tümü <span>@gorusmeler.Count</span></button>
+                    <button type="button" class="filtre-cip" data-filtre="planli">Planlı <span>@planlanan.Count</span></button>
+                    <button type="button" class="filtre-cip" data-filtre="tamamlandi">Tamamlanan <span>@gorusmeler.Count(g => g.Durum == GorusmeDurumu.Tamamlandi)</span></button>
+                    <button type="button" class="filtre-cip" data-filtre="iptal">İptal <span>@gorusmeler.Count(g => g.Durum == GorusmeDurumu.IptalEdildi)</span></button>
                 </div>
+
+                @if (planlanan.Count > 0)
+                {
+                    <section class="gorusme-bolum">
+                        <h3 class="bolum-baslik">Planlanan</h3>
+                        @foreach (var g in planlanan)
+                        {
+                            <partial name="_GorusmeKarti" model="g" view-data="kartVerisi" />
+                        }
+                    </section>
+                }
+                @if (gecmis.Count > 0)
+                {
+                    <section class="gorusme-bolum">
+                        <h3 class="bolum-baslik">Geçmiş</h3>
+                        @foreach (var g in gecmis)
+                        {
+                            <partial name="_GorusmeKarti" model="g" view-data="kartVerisi" />
+                        }
+                    </section>
+                }
+                <p class="filtre-bos text-muted small mb-0" hidden>Bu filtrede görüşme yok.</p>
             }
         </div>
     </div>

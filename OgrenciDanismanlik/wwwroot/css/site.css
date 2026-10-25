@@ -620,62 +620,257 @@ a.sayi-karti:hover {
   margin-bottom: .75rem;
 }
 
-/* ===== Görüşme zaman çizelgesi ===== */
-.zaman-cizelgesi {
-  position: relative;
-  padding-left: 1.75rem;
-}
 
-.zaman-cizelgesi::before {
-  content: "";
-  position: absolute;
-  left: .5rem;
-  top: .4rem;
-  bottom: .4rem;
-  width: 2px;
-  background: var(--renk-cizgi);
-}
-
-.zaman-ogesi {
-  position: relative;
+/* ===== Görüşme kartları (öğrenci kartı → Görüşmeler) ===== */
+.filtre-cipleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
   margin-bottom: 1.25rem;
 }
 
-.zaman-ogesi::before {
-  content: "";
-  position: absolute;
-  left: -1.6rem;
-  top: .35rem;
-  width: .85rem;
-  height: .85rem;
-  border-radius: 50%;
+.filtre-cip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .8rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--renk-soluk);
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.filtre-cip span {
+  min-width: 1.3rem;
+  padding: 0 .35rem;
+  border-radius: 1rem;
+  background: #f3f4f6;
+  font-size: .75rem;
+  text-align: center;
+}
+
+.filtre-cip:hover {
+  border-color: var(--renk-ana);
+  color: var(--renk-ana);
+}
+
+.filtre-cip.aktif {
+  background: var(--renk-ana);
+  border-color: var(--renk-ana);
+  color: #fff;
+}
+
+.filtre-cip.aktif span {
   background: var(--renk-altin);
-  border: 3px solid var(--renk-ana);
+  color: var(--renk-ana-koyu);
 }
 
-/* Planlı görüşme: içi boş halka; iptal: gri */
-.zaman-ogesi.planli::before {
+.gorusme-bolum + .gorusme-bolum {
+  margin-top: 1.5rem;
+}
+
+.bolum-baslik {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--renk-soluk);
+  margin: 0 0 .75rem;
+}
+
+.gorusme-karti {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: .75rem;
   background: #fff;
+  transition: border-color .15s, box-shadow .15s;
 }
 
-.zaman-ogesi.iptal::before {
-  background: #fff;
-  border-color: var(--renk-cizgi);
+.gorusme-karti + .gorusme-karti {
+  margin-top: .75rem;
 }
 
-.zaman-ogesi.iptal .fw-semibold {
+.gorusme-karti:hover {
+  border-color: #c9d5ea;
+  box-shadow: 0 4px 12px rgba(13, 45, 94, .06);
+}
+
+.gorusme-tarih {
+  flex-shrink: 0;
+  width: 4.25rem;
+  padding: .5rem 0;
+  border-radius: .6rem;
+  text-align: center;
+  line-height: 1.15;
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+.gorusme-tarih .gun {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.gorusme-tarih .ay {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.gorusme-tarih .saat {
+  margin-top: .3rem;
+  padding-top: .3rem;
+  border-top: 1px solid currentColor;
+  font-size: .78rem;
+  font-weight: 600;
+  opacity: .85;
+}
+
+.gorusme-planli,
+.gorusme-planli:hover {
+  border-left: 3px solid var(--renk-altin);
+}
+
+/* Tarihi geçtiği hâlde tamamlanmamış planlı görüşme */
+.gorusme-planli.gecikmis,
+.gorusme-planli.gecikmis:hover {
+  border-left-color: var(--renk-uyari);
+}
+
+.gorusme-planli .gorusme-tarih {
+  background: var(--renk-ana-acik);
+  color: var(--renk-ana);
+}
+
+.gorusme-iptal {
+  background: #fafafa;
+}
+
+.gorusme-iptal .gorusme-tarih {
+  background: #f3f4f6;
+  color: var(--renk-soluk);
+}
+
+.gorusme-iptal h3 {
   text-decoration: line-through;
   color: var(--renk-soluk);
 }
 
-.zaman-ogesi .tarih {
-  font-size: .8rem;
+.gorusme-icerik {
+  flex: 1;
+  min-width: 0;
+}
+
+.gorusme-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+}
+
+.gorusme-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.gorusme-baslik h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--renk-ana-koyu);
+  margin: 0;
+}
+
+.gorusme-eylemler {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-shrink: 0;
+}
+
+.gorusme-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1rem;
+  margin-top: .4rem;
+  font-size: .82rem;
   color: var(--renk-soluk);
 }
 
-.gorusme-notu {
+.gorusme-meta .bi {
+  margin-right: .2rem;
+}
+
+.yer-cip {
+  padding: .1rem .55rem;
+  border-radius: 1rem;
+  background: var(--renk-zemin);
+  border: 1px solid var(--renk-cizgi);
+  color: var(--renk-yazi);
+  text-decoration: none;
+}
+
+a.yer-cip:hover {
+  border-color: var(--renk-ana);
+  color: var(--renk-ana);
+}
+
+.gorusme-meta .kalan {
+  color: var(--renk-ana);
+  font-weight: 500;
+}
+
+.gorusme-meta .kalan.gecti {
+  color: var(--renk-uyari);
+}
+
+.gorusme-not {
+  display: flex;
+  gap: .5rem;
+  margin-top: .75rem;
+  padding: .7rem .9rem;
+  border-radius: .5rem;
+  background: var(--renk-zemin);
+}
+
+.gorusme-not .bi {
+  color: var(--renk-altin);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.gorusme-not p {
+  margin: 0;
   white-space: pre-line;
-  margin: .5rem 0 0;
+}
+
+.gorusme-not.bos p {
+  font-size: .85rem;
+  font-style: italic;
+  color: var(--renk-soluk);
+}
+
+@media (max-width: 575.98px) {
+  .gorusme-karti {
+    padding: .85rem;
+    gap: .75rem;
+  }
+
+  .gorusme-tarih {
+    width: 3.5rem;
+  }
+
+  /* Telefonda "Tamamla" yalnızca ikon olarak kalır, başlığa yer açılır */
+  .gorusme-eylemler .btn-primary .metin {
+    display: none;
+  }
 }
 
 /* ===== Danışman öğrenci listesi ===== */
