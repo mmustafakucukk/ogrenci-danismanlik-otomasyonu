@@ -84,7 +84,8 @@
             @Gorunum.Avatar(o.AdSoyad)
             <div class="flex-grow-1" style="min-width: 0">
                 <div class="ad">@o.AdSoyad</div>
-                <div class="alt">@o.OgrenciNo · @o.Bolum · @o.Sinif. sınıf</div>
+                <div class="alt">@o.OgrenciNo · @(o.Fakulte?.Ad ?? "Fakülte belirtilmemiş")</div>
+                <div class="alt">@o.Bolum · @o.Sinif. sınıf</div>
                 <div class="alt d-md-none mt-1">@SonGorusmeMetni(s.GunOnce)</div>
                 @if (s.Planli is DateTime p)
                 {

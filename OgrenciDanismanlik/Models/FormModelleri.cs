@@ -90,6 +90,10 @@ public class OgrenciFormModel
     [MaxLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Soyad { get; set; } = "";
 
+    [Display(Name = "Fakülte")]
+    [Required(ErrorMessage = "{0} seçin.")]
+    public int? FakulteId { get; set; }
+
     [Display(Name = "Bölüm")]
     [Required(ErrorMessage = "{0} zorunludur.")]
     [MaxLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]

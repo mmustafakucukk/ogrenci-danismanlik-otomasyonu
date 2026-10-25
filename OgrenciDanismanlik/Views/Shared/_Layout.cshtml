@@ -42,6 +42,7 @@
                         <a class="kenar-link@(Aktif("Admin"))" asp-controller="Admin" asp-action="Index"><i class="bi bi-grid-1x2"></i> Pano</a>
                         <a class="kenar-link@(Aktif("AdminDanisman"))" asp-controller="AdminDanisman" asp-action="Index"><i class="bi bi-person-badge"></i> Danışmanlar</a>
                         <a class="kenar-link@(Aktif("AdminOgrenci", "Danisman"))" asp-controller="AdminOgrenci" asp-action="Index"><i class="bi bi-people"></i> Öğrenciler</a>
+                        <a class="kenar-link@(Aktif("Fakulte"))" asp-controller="Fakulte" asp-action="Index"><i class="bi bi-building"></i> Fakülteler</a>
                         <a class="kenar-link@(Aktif("Ders"))" asp-controller="Ders" asp-action="Index"><i class="bi bi-journal-bookmark"></i> Dersler</a>
                     }
                     @if (User.IsInRole(Roller.Danisman))

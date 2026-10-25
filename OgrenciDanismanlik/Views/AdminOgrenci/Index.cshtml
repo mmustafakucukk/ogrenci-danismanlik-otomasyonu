@@ -1,6 +1,9 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
 @model List<Ogrenci>
 @{
     ViewData["Title"] = "Öğrenciler";
+    var fakulteler = (SelectList)ViewData["Fakulteler"]!;
+    var filtreVar = ViewData["FakulteId"] is int || ViewData["Arama"] is string { Length: > 0 };
 }
 
 <div class="sayfa-basligi">
@@ -9,12 +12,19 @@
         <p>Öğrenci hesaplarını yönetin ve danışman atayın.</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <form asp-action="Index" method="get" class="d-flex gap-2" role="search">
-            <div class="input-group">
+        <form asp-action="Index" method="get" class="d-flex flex-wrap gap-2" role="search">
+            <select name="fakulteId" asp-items="fakulteler" class="form-select w-auto" aria-label="Fakülteye göre filtrele" onchange="this.form.submit()">
+                <option value="">Tüm fakülteler</option>
+            </select>
+            <div class="input-group w-auto">
                 <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
                 <input name="q" value="@ViewData["Arama"]" class="form-control" placeholder="Ad veya numara ara" aria-label="Öğrenci ara" />
             </div>
             <button type="submit" class="btn btn-outline-primary">Ara</button>
+            @if (filtreVar)
+            {
+                <a asp-action="Index" class="btn btn-link px-1">Temizle</a>
+            }
         </form>
         <a asp-action="Ekle" class="btn btn-primary text-nowrap"><i class="bi bi-plus-lg"></i> Yeni öğrenci</a>
     </div>
@@ -23,7 +33,7 @@
 <div class="kart kart-tablo">
     @if (Model.Count == 0)
     {
-        <div class="bos-durum"><i class="bi bi-people"></i><p>Öğrenci bulunamadı.</p></div>
+        <div class="bos-durum"><i class="bi bi-people"></i><p>@(filtreVar ? "Bu filtreye uyan öğrenci yok." : "Henüz öğrenci eklenmedi.")</p></div>
     }
     else
     {
@@ -41,7 +51,17 @@
                                     @Gorunum.Avatar(o.AdSoyad)
                                     <div>
                                         <div class="fw-medium">@o.AdSoyad</div>
-                                        <div class="small text-muted">@o.OgrenciNo</div>
+                                        <div class="small text-muted">
+                                            @o.OgrenciNo ·
+                                            @if (o.Fakulte is null)
+                                            {
+                                                <span class="text-warning-emphasis"><i class="bi bi-exclamation-circle"></i> Fakülte yok</span>
+                                            }
+                                            else
+                                            {
+                                                @o.Fakulte.Ad
+                                            }
+                                        </div>
                                     </div>
                                 </a>
                             </td>

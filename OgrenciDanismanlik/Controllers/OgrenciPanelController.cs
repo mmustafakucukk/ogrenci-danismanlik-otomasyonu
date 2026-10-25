@@ -20,6 +20,7 @@ public class OgrenciPanelController(
     {
         var kullaniciId = kullaniciYoneticisi.GetUserId(User);
         var ogrenci = await db.Ogrenciler
+            .Include(o => o.Fakulte)
             .Include(o => o.Danisman).ThenInclude(d => d!.Kullanici)
             .Include(o => o.Dersler).ThenInclude(x => x.Ders)
             .Include(o => o.Gorusmeler).ThenInclude(g => g.Danisman).ThenInclude(d => d!.Kullanici)

@@ -217,6 +217,149 @@ namespace OgrenciDanismanlik.Migrations
                     b.ToTable("Dersler");
                 });
 
+            modelBuilder.Entity("OgrenciDanismanlik.Models.Fakulte", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Ad")
+                        .IsUnique();
+
+                    b.ToTable("Fakulteler");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Akşehir İktisadi ve İdari Bilimler Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Akşehir Mühendislik ve Mimarlık Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Beyşehir Ali Akkanat İşletme Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Beyşehir Ali Akkanat Turizm Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Eczacılık Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Ad = "Edebiyat Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Ad = "Eğitim Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Ad = "Fen Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Ad = "Güzel Sanatlar Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Ad = "Hemşirelik Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Ad = "Hukuk Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Ad = "İktisadi ve İdari Bilimler Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Ad = "İlahiyat Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Ad = "İletişim Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Ad = "Kulu Sağlık Bilimleri Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Ad = "Mimarlık ve Tasarım Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Ad = "Nezahat Keleşoğlu Diş Hekimliği Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Ad = "Sağlık Bilimleri Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Ad = "Spor Bilimleri Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Ad = "Teknoloji Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Ad = "Tıp Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Ad = "Turizm Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Ad = "Veteriner Fakültesi"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Ad = "Ziraat Fakültesi"
+                        });
+                });
+
             modelBuilder.Entity("OgrenciDanismanlik.Models.Gorusme", b =>
                 {
                     b.Property<int>("Id")
@@ -356,6 +499,9 @@ namespace OgrenciDanismanlik.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<int?>("FakulteId")
+                        .HasColumnType("int");
+
                     b.Property<string>("KullaniciId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -380,6 +526,8 @@ namespace OgrenciDanismanlik.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("DanismanId");
+
+                    b.HasIndex("FakulteId");
 
                     b.HasIndex("KullaniciId")
                         .IsUnique();
@@ -508,6 +656,11 @@ namespace OgrenciDanismanlik.Migrations
                         .WithMany("Ogrenciler")
                         .HasForeignKey("DanismanId");
 
+                    b.HasOne("OgrenciDanismanlik.Models.Fakulte", "Fakulte")
+                        .WithMany("Ogrenciler")
+                        .HasForeignKey("FakulteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("OgrenciDanismanlik.Models.Kullanici", "Kullanici")
                         .WithOne()
                         .HasForeignKey("OgrenciDanismanlik.Models.Ogrenci", "KullaniciId")
@@ -515,6 +668,8 @@ namespace OgrenciDanismanlik.Migrations
                         .IsRequired();
 
                     b.Navigation("Danisman");
+
+                    b.Navigation("Fakulte");
 
                     b.Navigation("Kullanici");
                 });
@@ -539,6 +694,11 @@ namespace OgrenciDanismanlik.Migrations
                 });
 
             modelBuilder.Entity("OgrenciDanismanlik.Models.Danisman", b =>
+                {
+                    b.Navigation("Ogrenciler");
+                });
+
+            modelBuilder.Entity("OgrenciDanismanlik.Models.Fakulte", b =>
                 {
                     b.Navigation("Ogrenciler");
                 });

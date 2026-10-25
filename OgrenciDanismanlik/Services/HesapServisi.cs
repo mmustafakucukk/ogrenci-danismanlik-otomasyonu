@@ -56,6 +56,16 @@ public static class YardimciUzantilar
             modelState.AddModelError(string.Empty, hata.Description);
     }
 
+    public static async Task<Microsoft.AspNetCore.Mvc.Rendering.SelectList> FakulteSecenekleriAsync(this AppDbContext db, int? secili = null) =>
+        new(await db.Fakulteler.OrderBy(f => f.Ad).ToListAsync(), nameof(Fakulte.Id), nameof(Fakulte.Ad), secili);
+
+    // Formdan gelen FakulteId gerçekten var mı (elle değiştirilmiş isteklere karşı).
+    public static async Task FakulteyiDogrulaAsync(this AppDbContext db, ModelStateDictionary modelState, int? fakulteId, string alan)
+    {
+        if (fakulteId is not null && !await db.Fakulteler.AnyAsync(f => f.Id == fakulteId))
+            modelState.AddModelError(alan, "Geçersiz fakülte.");
+    }
+
     // Giriş yapmış kullanıcının danışman kaydının Id'si; danışman değilse null.
     public static Task<int?> DanismanIdAsync(this AppDbContext db, string? kullaniciId) =>
         db.Danismanlar.Where(d => d.KullaniciId == kullaniciId).Select(d => (int?)d.Id).FirstOrDefaultAsync();

@@ -17,6 +17,7 @@
         <h1>@o.AdSoyad</h1>
         <div class="etiket-satiri">
             <span><i class="bi bi-hash"></i>@o.OgrenciNo</span>
+            <span><i class="bi bi-bank"></i>@(o.Fakulte?.Ad ?? "Fakülte belirtilmemiş")</span>
             <span><i class="bi bi-building"></i>@o.Bolum</span>
             <span><i class="bi bi-mortarboard"></i>@o.Sinif. sınıf</span>
             <span><i class="bi bi-person-badge"></i>@(o.Danisman?.GorunenAd ?? "Danışman atanmamış")</span>
@@ -59,6 +60,17 @@
             <dl class="row bilgi-listesi mb-0">
                 <dt class="col-sm-4 col-lg-3">Öğrenci No</dt><dd class="col-sm-8 col-lg-9">@o.OgrenciNo</dd>
                 <dt class="col-sm-4 col-lg-3">Ad Soyad</dt><dd class="col-sm-8 col-lg-9">@o.AdSoyad</dd>
+                <dt class="col-sm-4 col-lg-3">Fakülte</dt>
+                <dd class="col-sm-8 col-lg-9">
+                    @if (o.Fakulte is null)
+                    {
+                        <span class="text-muted">Belirtilmemiş</span>
+                    }
+                    else
+                    {
+                        @o.Fakulte.Ad
+                    }
+                </dd>
                 <dt class="col-sm-4 col-lg-3">Bölüm</dt><dd class="col-sm-8 col-lg-9">@o.Bolum</dd>
                 <dt class="col-sm-4 col-lg-3">Sınıf</dt><dd class="col-sm-8 col-lg-9">@o.Sinif</dd>
                 <dt class="col-sm-4 col-lg-3">E-posta</dt><dd class="col-sm-8 col-lg-9"><a href="mailto:@o.Eposta">@o.Eposta</a></dd>

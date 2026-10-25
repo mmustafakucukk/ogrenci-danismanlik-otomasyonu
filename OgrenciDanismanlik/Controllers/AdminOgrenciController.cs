@@ -11,19 +11,26 @@ namespace OgrenciDanismanlik.Controllers;
 [Authorize(Roles = Roller.Admin)]
 public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Controller
 {
-    public async Task<IActionResult> Index(string? q)
+    public async Task<IActionResult> Index(string? q, int? fakulteId)
     {
-        var sorgu = db.Ogrenciler.Include(o => o.Danisman).ThenInclude(d => d!.Kullanici).AsQueryable();
+        var sorgu = db.Ogrenciler
+            .Include(o => o.Fakulte)
+            .Include(o => o.Danisman).ThenInclude(d => d!.Kullanici)
+            .AsQueryable();
         if (!string.IsNullOrWhiteSpace(q))
             sorgu = sorgu.Where(o => o.OgrenciNo.Contains(q) || (o.Ad + " " + o.Soyad).Contains(q));
+        if (fakulteId is not null)
+            sorgu = sorgu.Where(o => o.FakulteId == fakulteId);
 
         ViewData["Arama"] = q;
+        ViewData["Fakulteler"] = await db.FakulteSecenekleriAsync(fakulteId);
+        ViewData["FakulteId"] = fakulteId;
         return View(await sorgu.OrderBy(o => o.OgrenciNo).ToListAsync());
     }
 
     public async Task<IActionResult> Ekle()
     {
-        await DanismanSecenekleriniHazirlaAsync();
+        await SecenekleriHazirlaAsync();
         return View("Form", new OgrenciFormModel());
     }
 
@@ -33,6 +40,7 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
         if (string.IsNullOrWhiteSpace(model.Sifre))
             ModelState.AddModelError(nameof(model.Sifre), "Şifre zorunludur.");
         await OgrenciNoBenzersizMiAsync(model);
+        await db.FakulteyiDogrulaAsync(ModelState, model.FakulteId, nameof(model.FakulteId));
         if (!ModelState.IsValid)
             return await FormuTekrarGoster(model);
 
@@ -58,13 +66,14 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
         if (ogrenci is null)
             return NotFound();
 
-        await DanismanSecenekleriniHazirlaAsync();
+        await SecenekleriHazirlaAsync();
         return View("Form", new OgrenciFormModel
         {
             Id = ogrenci.Id,
             OgrenciNo = ogrenci.OgrenciNo,
             Ad = ogrenci.Ad,
             Soyad = ogrenci.Soyad,
+            FakulteId = ogrenci.FakulteId,
             Bolum = ogrenci.Bolum,
             Sinif = ogrenci.Sinif,
             Telefon = ogrenci.Telefon,
@@ -81,6 +90,7 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
             return NotFound();
 
         await OgrenciNoBenzersizMiAsync(model);
+        await db.FakulteyiDogrulaAsync(ModelState, model.FakulteId, nameof(model.FakulteId));
         if (!ModelState.IsValid)
             return await FormuTekrarGoster(model);
 
@@ -117,6 +127,7 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
         ogrenci.OgrenciNo = model.OgrenciNo.Trim();
         ogrenci.Ad = model.Ad;
         ogrenci.Soyad = model.Soyad;
+        ogrenci.FakulteId = model.FakulteId;
         ogrenci.Bolum = model.Bolum;
         ogrenci.Sinif = model.Sinif;
         ogrenci.Telefon = model.Telefon;
@@ -132,12 +143,13 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
 
     private async Task<IActionResult> FormuTekrarGoster(OgrenciFormModel model)
     {
-        await DanismanSecenekleriniHazirlaAsync();
+        await SecenekleriHazirlaAsync();
         return View("Form", model);
     }
 
-    private async Task DanismanSecenekleriniHazirlaAsync()
+    private async Task SecenekleriHazirlaAsync()
     {
+        ViewData["Fakulteler"] = await db.FakulteSecenekleriAsync();
         var danismanlar = await db.Danismanlar.Include(d => d.Kullanici).OrderBy(d => d.Kullanici!.AdSoyad).ToListAsync();
         ViewData["Danismanlar"] = new SelectList(danismanlar, nameof(Danisman.Id), nameof(Danisman.GorunenAd));
     }

@@ -3,6 +3,7 @@
 @{
     var yeni = Model.Id == 0;
     var danismanlar = (SelectList)ViewData["Danismanlar"]!;
+    var fakulteler = (SelectList)ViewData["Fakulteler"]!;
     ViewData["Title"] = yeni ? "Yeni Öğrenci" : "Öğrenci Düzenle";
 }
 
@@ -35,8 +36,15 @@
                 <span asp-validation-for="Soyad" class="text-danger small"></span>
             </div>
             <div class="col-md-6">
+                <label asp-for="FakulteId" class="form-label"></label>
+                <select asp-for="FakulteId" asp-items="fakulteler" class="form-select">
+                    <option value="">— Fakülte seçin —</option>
+                </select>
+                <span asp-validation-for="FakulteId" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
                 <label asp-for="Bolum" class="form-label"></label>
-                <input asp-for="Bolum" class="form-control" />
+                <input asp-for="Bolum" class="form-control" placeholder="Örn. Bilgisayar Mühendisliği" />
                 <span asp-validation-for="Bolum" class="text-danger small"></span>
             </div>
             <div class="col-md-2">
@@ -55,7 +63,6 @@
                     <option value="">— Atanmamış —</option>
                 </select>
             </div>
-            <div class="col-md-6"></div>
             <div class="col-md-6">
                 <label asp-for="Eposta" class="form-label"></label>
                 <input asp-for="Eposta" class="form-control" autocomplete="off" />

@@ -16,6 +16,7 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
     public async Task<IActionResult> Index(string? q)
     {
         var sorgu = (await ErisilebilirOgrencilerAsync())
+            .Include(o => o.Fakulte)
             .Include(o => o.Dersler).ThenInclude(x => x.Ders)
             .Include(o => o.Gorusmeler)
             .AsQueryable();
@@ -29,6 +30,7 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
     public async Task<IActionResult> Detay(int id)
     {
         var ogrenci = await (await ErisilebilirOgrencilerAsync())
+            .Include(o => o.Fakulte)
             .Include(o => o.Danisman).ThenInclude(d => d!.Kullanici)
             .Include(o => o.Dersler).ThenInclude(x => x.Ders)
             .Include(o => o.Gorusmeler).ThenInclude(g => g.Danisman).ThenInclude(d => d!.Kullanici)
@@ -56,12 +58,14 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
         if (ogrenci is null)
             return NotFound();
 
+        ViewData["Fakulteler"] = await db.FakulteSecenekleriAsync();
         return View(new OgrenciFormModel
         {
             Id = ogrenci.Id,
             OgrenciNo = ogrenci.OgrenciNo,
             Ad = ogrenci.Ad,
             Soyad = ogrenci.Soyad,
+            FakulteId = ogrenci.FakulteId,
             Bolum = ogrenci.Bolum,
             Sinif = ogrenci.Sinif,
             Telefon = ogrenci.Telefon,
@@ -81,11 +85,16 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
         model.Eposta = ogrenci.Eposta;
         ModelState.Remove(nameof(model.OgrenciNo));
         ModelState.Remove(nameof(model.Eposta));
+        await db.FakulteyiDogrulaAsync(ModelState, model.FakulteId, nameof(model.FakulteId));
         if (!ModelState.IsValid)
+        {
+            ViewData["Fakulteler"] = await db.FakulteSecenekleriAsync();
             return View(model);
+        }
 
         ogrenci.Ad = model.Ad;
         ogrenci.Soyad = model.Soyad;
+        ogrenci.FakulteId = model.FakulteId;
         ogrenci.Bolum = model.Bolum;
         ogrenci.Sinif = model.Sinif;
         ogrenci.Telefon = model.Telefon;

@@ -9,6 +9,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<Danisman> Danismanlar => Set<Danisman>();
     public DbSet<Ogrenci> Ogrenciler => Set<Ogrenci>();
     public DbSet<Ders> Dersler => Set<Ders>();
+    public DbSet<Fakulte> Fakulteler => Set<Fakulte>();
     public DbSet<OgrenciDers> OgrenciDersler => Set<OgrenciDers>();
     public DbSet<Gorusme> Gorusmeler => Set<Gorusme>();
 
@@ -53,6 +54,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Ders>().HasIndex(d => d.DersKodu).IsUnique();
+
+        // Öğrencisi olan fakülte silinemez.
+        builder.Entity<Ogrenci>()
+            .HasOne(o => o.Fakulte).WithMany(f => f.Ogrenciler)
+            .HasForeignKey(o => o.FakulteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Fakulte>().HasIndex(f => f.Ad).IsUnique();
+        builder.Entity<Fakulte>().HasData(
+            Fakulte.SelcukFakulteleri.Select((ad, i) => new Fakulte { Id = i + 1, Ad = ad }));
 
         builder.Entity<OgrenciDers>()
             .HasOne(x => x.Ogrenci).WithMany(o => o.Dersler)

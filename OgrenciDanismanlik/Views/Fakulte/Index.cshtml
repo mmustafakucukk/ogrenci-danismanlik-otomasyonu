@@ -1,0 +1,53 @@
+@model List<Fakulte>
+@{
+    ViewData["Title"] = "Fakülteler";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Fakülteler</h1>
+        <p>Öğrencilerin bağlı olduğu fakülteler. Liste selcuk.edu.tr'deki 24 fakülteyle hazır yüklendi.</p>
+    </div>
+    <a asp-action="Ekle" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni fakülte</a>
+</div>
+
+<div class="kart kart-tablo">
+    @if (Model.Count == 0)
+    {
+        <div class="bos-durum"><i class="bi bi-building"></i><p>Henüz fakülte yok.</p></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr><th>Fakülte</th><th class="text-end">Öğrenci</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td><i class="bi bi-building text-muted me-2"></i>@f.Ad</td>
+                            <td class="text-end">
+                                @if (f.Ogrenciler.Count > 0)
+                                {
+                                    <a asp-controller="AdminOgrenci" asp-action="Index" asp-route-fakulteId="@f.Id" class="badge rounded-pill text-bg-light border text-decoration-none" title="Bu fakültenin öğrencileri">@f.Ogrenciler.Count</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">—</span>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Duzenle" asp-route-id="@f.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
+                                <form asp-action="Sil" asp-route-id="@f.Id" method="post" class="d-inline" data-onay="@f.Ad silinsin mi?">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

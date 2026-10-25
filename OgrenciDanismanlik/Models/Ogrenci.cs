@@ -18,6 +18,10 @@ public class Ogrenci
     [MaxLength(50)]
     public string Soyad { get; set; } = "";
 
+    // Veritabanında boş olabilir (eski kayıtlar); formlarda zorunlu.
+    public int? FakulteId { get; set; }
+    public Fakulte? Fakulte { get; set; }
+
     [MaxLength(100)]
     public string Bolum { get; set; } = "";
 
