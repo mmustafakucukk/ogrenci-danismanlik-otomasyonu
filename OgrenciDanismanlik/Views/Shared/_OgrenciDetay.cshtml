@@ -58,6 +58,10 @@
         {
             <a asp-controller="Danisman" asp-action="BilgiDuzenle" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary mt-3">Bilgileri düzenle</a>
         }
+        @if (Model.IletisimDuzenlenebilir)
+        {
+            <a asp-controller="OgrenciPanel" asp-action="BilgiDuzenle" class="btn btn-sm btn-outline-primary mt-3">İletişim bilgilerimi düzenle</a>
+        }
     </div>
 
     @* Dersler ve notlar *@

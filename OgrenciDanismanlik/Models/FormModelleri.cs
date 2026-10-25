@@ -116,11 +116,26 @@ public class OgrenciFormModel
     public int? DanismanId { get; set; }
 }
 
+// Öğrencinin kendi değiştirebildiği alanlar.
+public class OgrenciIletisimModel
+{
+    [Display(Name = "Telefon")]
+    [MaxLength(20, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    public string? Telefon { get; set; }
+
+    [Display(Name = "E-posta (giriş adı)")]
+    [Required(ErrorMessage = "{0} zorunludur.")]
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
+    public string Eposta { get; set; } = "";
+}
+
 public class OgrenciDetayModel
 {
     public required Ogrenci Ogrenci { get; init; }
     public decimal? Gano { get; init; }
     public bool BilgiDuzenlenebilir { get; init; }
+    // Öğrenci kendi panelinde yalnızca iletişim bilgilerini düzenler.
+    public bool IletisimDuzenlenebilir { get; init; }
     public bool DersDuzenlenebilir { get; init; }
     public bool GorusmeDuzenlenebilir { get; init; }
     public SelectList? DersSecenekleri { get; init; }

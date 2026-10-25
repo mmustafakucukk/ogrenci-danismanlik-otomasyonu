@@ -1,0 +1,34 @@
+@model OgrenciIletisimModel
+@{
+    ViewData["Title"] = "İletişim Bilgilerim";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+        <div class="kart">
+            <form asp-action="BilgiDuzenle" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+                <div class="mb-3">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" type="tel" autocomplete="tel" />
+                    <span asp-validation-for="Telefon" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Eposta" class="form-label"></label>
+                    <input asp-for="Eposta" class="form-control" autocomplete="email" />
+                    <div class="form-text">E-postanızı değiştirirseniz bundan sonra yeni adresle giriş yaparsınız. Şifreniz değişmez.</div>
+                    <span asp-validation-for="Eposta" class="text-danger small"></span>
+                </div>
+                <p class="small text-muted">Numara, ad soyad, bölüm ve sınıf bilgilerinizde hata varsa danışmanınıza başvurun.</p>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
