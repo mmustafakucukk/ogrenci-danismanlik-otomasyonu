@@ -1,0 +1,46 @@
+@model List<Ogrenci>
+@{
+    ViewData["Title"] = User.IsInRole(Roller.Admin) ? "Tüm Öğrenciler" : "Öğrencilerim";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input name="q" value="@ViewData["Arama"]" class="form-control" placeholder="Ad veya numara ara" />
+        <button type="submit" class="btn btn-outline-secondary">Ara</button>
+    </form>
+</div>
+
+<div class="kart">
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted mb-0">
+            @(ViewData["Arama"] is null ? "Size henüz öğrenci atanmadı. Atama işlemini okul yöneticisi yapar." : "Aramanıza uyan öğrenci bulunamadı.")
+        </p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>No</th><th>Ad Soyad</th><th>Bölüm</th><th>Sınıf</th><th class="text-end">GANO</th><th>Son görüşme</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        var gano = GanoHesaplayici.Hesapla(o.Dersler);
+                        var son = o.Gorusmeler.OrderByDescending(g => g.Tarih).FirstOrDefault();
+                        <tr>
+                            <td>@o.OgrenciNo</td>
+                            <td><a asp-action="Detay" asp-route-id="@o.Id" class="fw-semibold">@o.AdSoyad</a></td>
+                            <td>@o.Bolum</td>
+                            <td>@o.Sinif</td>
+                            <td class="text-end">@(gano?.ToString("0.00") ?? "—")</td>
+                            <td>@(son?.Tarih.ToString("dd.MM.yyyy") ?? "Hiç görüşülmedi")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

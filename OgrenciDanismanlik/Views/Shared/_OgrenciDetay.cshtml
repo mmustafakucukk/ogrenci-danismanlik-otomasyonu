@@ -1,0 +1,189 @@
+@model OgrenciDetayModel
+@{
+    var o = Model.Ogrenci;
+    var dersler = o.Dersler.OrderByDescending(x => x.Donem).ThenBy(x => x.Ders?.DersKodu).ToList();
+    var gorusmeler = o.Gorusmeler.OrderByDescending(g => g.Tarih).ToList();
+}
+
+<div class="kart d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div>
+        <h1 class="h3 mb-1">@o.AdSoyad</h1>
+        <div class="text-muted">@o.OgrenciNo · @o.Bolum · @o.Sinif. sınıf</div>
+    </div>
+    <div class="text-end">
+        <div class="small text-muted">GANO</div>
+        <div class="fs-2 fw-bold lh-1">@(Model.Gano?.ToString("0.00") ?? "—")</div>
+    </div>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bilgiler" type="button" role="tab">Bilgiler</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dersler" type="button" role="tab">Dersler ve Notlar <span class="badge text-bg-secondary">@dersler.Count</span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#gorusmeler" type="button" role="tab">Görüşmeler <span class="badge text-bg-secondary">@gorusmeler.Count</span></button>
+    </li>
+</ul>
+
+<div class="tab-content bg-white border border-top-0 rounded-bottom p-3">
+    @* Bilgiler *@
+    <div class="tab-pane fade show active" id="bilgiler" role="tabpanel">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Öğrenci No</dt><dd class="col-sm-9">@o.OgrenciNo</dd>
+            <dt class="col-sm-3">Ad Soyad</dt><dd class="col-sm-9">@o.AdSoyad</dd>
+            <dt class="col-sm-3">Bölüm</dt><dd class="col-sm-9">@o.Bolum</dd>
+            <dt class="col-sm-3">Sınıf</dt><dd class="col-sm-9">@o.Sinif</dd>
+            <dt class="col-sm-3">E-posta</dt><dd class="col-sm-9">@o.Eposta</dd>
+            <dt class="col-sm-3">Telefon</dt><dd class="col-sm-9">@(o.Telefon ?? "—")</dd>
+            <dt class="col-sm-3">Danışman</dt>
+            <dd class="col-sm-9">
+                @if (o.Danisman is null)
+                {
+                    <span class="text-muted">Atanmamış</span>
+                }
+                else
+                {
+                    @o.Danisman.GorunenAd
+                    @if (!string.IsNullOrEmpty(o.Danisman.Kullanici?.Email))
+                    {
+                        <span class="text-muted">· @o.Danisman.Kullanici.Email</span>
+                    }
+                }
+            </dd>
+        </dl>
+        @if (Model.BilgiDuzenlenebilir)
+        {
+            <a asp-controller="Danisman" asp-action="BilgiDuzenle" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary mt-3">Bilgileri düzenle</a>
+        }
+    </div>
+
+    @* Dersler ve notlar *@
+    <div class="tab-pane fade" id="dersler" role="tabpanel">
+        @if (Model.DersDuzenlenebilir)
+        {
+            @if (Model.DersSecenekleri is null || !Model.DersSecenekleri.Any())
+            {
+                <div class="alert alert-info">Ders eklemek için önce admin'in ders listesine ders tanımlaması gerekiyor.</div>
+            }
+            else
+            {
+                <form asp-controller="Danisman" asp-action="DersEkle" method="post" class="row g-2 align-items-end mb-3">
+                    <input type="hidden" name="ogrenciId" value="@o.Id" />
+                    <div class="col-md-5">
+                        <label class="form-label small mb-1" for="dersId">Ders</label>
+                        <select id="dersId" name="dersId" class="form-select" asp-items="Model.DersSecenekleri" required></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small mb-1" for="donem">Dönem</label>
+                        <input id="donem" name="donem" class="form-control" value="@GanoHesaplayici.SimdikiDonem()" maxlength="30" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small mb-1" for="harfNotu">Not</label>
+                        <select id="harfNotu" name="harfNotu" class="form-select">
+                            <option value="">Devam ediyor</option>
+                            @foreach (var h in GanoHesaplayici.Harfler)
+                            {
+                                <option value="@h">@h</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Ders ekle</button>
+                    </div>
+                </form>
+            }
+        }
+
+        @if (dersler.Count == 0)
+        {
+            <p class="text-muted mb-0">Ders kaydı yok.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr><th>Dönem</th><th>Kod</th><th>Ders</th><th class="text-end">AKTS</th><th>Not</th>@if (Model.DersDuzenlenebilir) { <th></th> }</tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var k in dersler)
+                        {
+                            <tr>
+                                <td class="text-nowrap">@k.Donem</td>
+                                <td>@k.Ders?.DersKodu</td>
+                                <td>@k.Ders?.DersAdi</td>
+                                <td class="text-end">@k.Ders?.Kredi</td>
+                                <td>
+                                    @if (Model.DersDuzenlenebilir)
+                                    {
+                                        <form asp-controller="Danisman" asp-action="NotGuncelle" method="post" class="d-flex gap-1">
+                                            <input type="hidden" name="kayitId" value="@k.Id" />
+                                            <select name="harfNotu" class="form-select form-select-sm" style="width: 8rem" aria-label="Harf notu">
+                                                <option value="" selected="@(k.HarfNotu is null)">Devam ediyor</option>
+                                                @foreach (var h in GanoHesaplayici.Harfler)
+                                                {
+                                                    <option value="@h" selected="@(k.HarfNotu == h)">@h</option>
+                                                }
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">Kaydet</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        @(k.HarfNotu ?? "Devam ediyor")
+                                    }
+                                </td>
+                                @if (Model.DersDuzenlenebilir)
+                                {
+                                    <td class="text-end">
+                                        <form asp-controller="Danisman" asp-action="DersKaydiSil" method="post" data-onay="@k.Ders?.DersKodu (@k.Donem) kaydı silinsin mi?">
+                                            <input type="hidden" name="kayitId" value="@k.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">GANO, notu girilmiş derslerin AKTS ağırlıklı ortalamasıdır (AA=4.0 … FF=0.0).</p>
+        }
+    </div>
+
+    @* Görüşmeler *@
+    <div class="tab-pane fade" id="gorusmeler" role="tabpanel">
+        @if (Model.GorusmeDuzenlenebilir)
+        {
+            <a asp-controller="Gorusme" asp-action="Ekle" asp-route-ogrenciId="@o.Id" class="btn btn-primary mb-3">Yeni görüşme</a>
+        }
+        @if (gorusmeler.Count == 0)
+        {
+            <p class="text-muted mb-0">Görüşme kaydı yok.</p>
+        }
+        @foreach (var g in gorusmeler)
+        {
+            <div class="border rounded p-3 mb-2">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <div>
+                        <div class="fw-semibold">@g.Konu</div>
+                        <div class="small text-muted">@g.Tarih.ToString("dd MMMM yyyy, HH:mm") · @(g.Danisman?.GorunenAd ?? "Eski danışman")</div>
+                    </div>
+                    @if (Model.GorusmeDuzenlenebilir)
+                    {
+                        <div class="text-nowrap">
+                            <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@g.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                            <form asp-controller="Gorusme" asp-action="Sil" asp-route-id="@g.Id" method="post" class="d-inline" data-onay="Bu görüşme kaydı silinsin mi?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+                <p class="gorusme-notu mt-2 mb-0">@g.Not</p>
+            </div>
+        }
+    </div>
+</div>

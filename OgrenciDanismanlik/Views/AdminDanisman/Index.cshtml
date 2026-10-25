@@ -1,0 +1,45 @@
+@model List<Danisman>
+@{
+    ViewData["Title"] = "Danışmanlar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Danışmanlar</h1>
+    <a asp-action="Ekle" class="btn btn-primary">Yeni danışman</a>
+</div>
+
+<div class="kart">
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted mb-0">Henüz danışman eklenmedi.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr><th>Ad Soyad</th><th>Bölüm</th><th>E-posta</th><th>Telefon</th><th class="text-end">Öğrenci</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr>
+                            <td>@d.GorunenAd</td>
+                            <td>@d.Bolum</td>
+                            <td>@d.Kullanici?.Email</td>
+                            <td>@d.Telefon</td>
+                            <td class="text-end">@d.Ogrenciler.Count</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Duzenle" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                                <form asp-action="Sil" asp-route-id="@d.Id" method="post" class="d-inline"
+                                      data-onay="@d.GorunenAd silinsin mi? Öğrencileri danışmansız kalır, görüşme kayıtları korunur.">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

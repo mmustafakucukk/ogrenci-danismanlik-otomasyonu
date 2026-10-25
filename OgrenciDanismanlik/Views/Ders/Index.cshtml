@@ -1,0 +1,42 @@
+@model List<Ders>
+@{
+    ViewData["Title"] = "Dersler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Dersler</h1>
+    <a asp-action="Ekle" class="btn btn-primary">Yeni ders</a>
+</div>
+
+<div class="kart">
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted mb-0">Henüz ders eklenmedi. Danışmanlar öğrencilere ders atayabilmek için önce burada ders tanımlayın.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr><th>Kod</th><th>Ders Adı</th><th class="text-end">AKTS</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr>
+                            <td>@d.DersKodu</td>
+                            <td>@d.DersAdi</td>
+                            <td class="text-end">@d.Kredi</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Duzenle" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                                <form asp-action="Sil" asp-route-id="@d.Id" method="post" class="d-inline" data-onay="@d.DersKodu dersi silinsin mi?">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

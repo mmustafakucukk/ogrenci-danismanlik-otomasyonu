@@ -1,0 +1,57 @@
+@model OgrenciFormModel
+@{
+    ViewData["Title"] = "Öğrenci Bilgilerini Düzenle";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="kart">
+    <form asp-action="BilgiDuzenle" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="OgrenciNo" class="form-label"></label>
+                <input asp-for="OgrenciNo" class="form-control" readonly />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Soyad" class="form-label"></label>
+                <input asp-for="Soyad" class="form-control" />
+                <span asp-validation-for="Soyad" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Bolum" class="form-label"></label>
+                <input asp-for="Bolum" class="form-control" />
+                <span asp-validation-for="Bolum" class="text-danger small"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Sinif" class="form-label"></label>
+                <input asp-for="Sinif" class="form-control" min="1" max="7" />
+                <span asp-validation-for="Sinif" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Telefon" class="form-label"></label>
+                <input asp-for="Telefon" class="form-control" type="tel" />
+                <span asp-validation-for="Telefon" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" readonly />
+                <div class="form-text">Öğrenci numarası ve e-posta yalnızca admin tarafından değiştirilebilir.</div>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Detay" asp-route-id="@Model.Id" class="btn btn-link">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

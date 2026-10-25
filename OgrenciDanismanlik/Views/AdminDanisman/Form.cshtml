@@ -1,0 +1,57 @@
+@model DanismanFormModel
+@{
+    var yeni = Model.Id == 0;
+    ViewData["Title"] = yeni ? "Yeni Danışman" : "Danışman Düzenle";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="kart">
+    <form asp-action="@(yeni ? "Ekle" : "Duzenle")" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="AdSoyad" class="form-label"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Unvan" class="form-label"></label>
+                <input asp-for="Unvan" class="form-control" placeholder="Örn. Dr. Öğr. Üyesi" />
+                <span asp-validation-for="Unvan" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Bolum" class="form-label"></label>
+                <input asp-for="Bolum" class="form-control" />
+                <span asp-validation-for="Bolum" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Telefon" class="form-label"></label>
+                <input asp-for="Telefon" class="form-control" type="tel" />
+                <span asp-validation-for="Telefon" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Eposta" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Sifre" class="form-label"></label>
+                <input asp-for="Sifre" class="form-control" autocomplete="new-password" />
+                <div class="form-text">
+                    @(yeni ? "En az 6 karakter, en az bir küçük harf ve bir rakam." : "Değiştirmek istemiyorsanız boş bırakın.")
+                </div>
+                <span asp-validation-for="Sifre" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

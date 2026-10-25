@@ -1,0 +1,38 @@
+@model Ders
+@{
+    var yeni = Model.Id == 0;
+    ViewData["Title"] = yeni ? "Yeni Ders" : "Ders Düzenle";
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<div class="kart">
+    <form asp-action="@(yeni ? "Ekle" : "Duzenle")" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label asp-for="DersKodu" class="form-label"></label>
+                <input asp-for="DersKodu" class="form-control" placeholder="Örn. BIL101" />
+                <span asp-validation-for="DersKodu" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DersAdi" class="form-label"></label>
+                <input asp-for="DersAdi" class="form-control" />
+                <span asp-validation-for="DersAdi" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Kredi" class="form-label"></label>
+                <input asp-for="Kredi" class="form-control" min="1" max="30" />
+                <span asp-validation-for="Kredi" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

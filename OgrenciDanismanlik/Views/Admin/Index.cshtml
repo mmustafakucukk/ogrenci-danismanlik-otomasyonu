@@ -1,0 +1,66 @@
+@model AdminPanoModel
+@{
+    ViewData["Title"] = "Pano";
+}
+
+<h1 class="h3 mb-4">Pano</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <a asp-controller="AdminDanisman" asp-action="Index" class="kart sayi-karti d-block text-decoration-none text-body">
+            <div class="text-muted small">Danışman</div>
+            <div class="deger">@Model.DanismanSayisi</div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="AdminOgrenci" asp-action="Index" class="kart sayi-karti d-block text-decoration-none text-body">
+            <div class="text-muted small">Öğrenci</div>
+            <div class="deger">@Model.OgrenciSayisi</div>
+            @if (Model.DanismansizOgrenciSayisi > 0)
+            {
+                <div class="small text-warning-emphasis">@Model.DanismansizOgrenciSayisi öğrencinin danışmanı yok</div>
+            }
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a asp-controller="Ders" asp-action="Index" class="kart sayi-karti d-block text-decoration-none text-body">
+            <div class="text-muted small">Ders</div>
+            <div class="deger">@Model.DersSayisi</div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kart sayi-karti">
+            <div class="text-muted small">Görüşme kaydı</div>
+            <div class="deger">@Model.GorusmeSayisi</div>
+        </div>
+    </div>
+</div>
+
+<div class="kart">
+    <h2 class="h5 mb-3">Son görüşmeler</h2>
+    @if (Model.SonGorusmeler.Count == 0)
+    {
+        <p class="text-muted mb-0">Henüz görüşme kaydı yok.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr><th>Tarih</th><th>Öğrenci</th><th>Danışman</th><th>Konu</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var g in Model.SonGorusmeler)
+                    {
+                        <tr>
+                            <td class="text-nowrap">@g.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td><a asp-controller="Danisman" asp-action="Detay" asp-route-id="@g.OgrenciId" asp-fragment="gorusmeler">@g.Ogrenci?.AdSoyad</a></td>
+                            <td>@(g.Danisman?.GorunenAd ?? "—")</td>
+                            <td>@g.Konu</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

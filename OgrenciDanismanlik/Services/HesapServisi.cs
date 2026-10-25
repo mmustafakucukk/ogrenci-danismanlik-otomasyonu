@@ -1,0 +1,62 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.EntityFrameworkCore;
+using OgrenciDanismanlik.Data;
+using OgrenciDanismanlik.Models;
+
+namespace OgrenciDanismanlik.Services;
+
+// Admin'in açtığı danışman / öğrenci hesaplarının Identity tarafı.
+public class HesapServisi(UserManager<Kullanici> kullaniciYoneticisi)
+{
+    public async Task<(IdentityResult Sonuc, Kullanici Kullanici)> OlusturAsync(string adSoyad, string eposta, string sifre, string rol)
+    {
+        var kullanici = new Kullanici { UserName = eposta, Email = eposta, AdSoyad = adSoyad, EmailConfirmed = true };
+        var sonuc = await kullaniciYoneticisi.CreateAsync(kullanici, sifre);
+        if (sonuc.Succeeded)
+            sonuc = await kullaniciYoneticisi.AddToRoleAsync(kullanici, rol);
+        return (sonuc, kullanici);
+    }
+
+    // yeniSifre boşsa şifre değişmez.
+    public async Task<IdentityResult> GuncelleAsync(Kullanici kullanici, string adSoyad, string eposta, string? yeniSifre)
+    {
+        var sifreDegisecek = !string.IsNullOrWhiteSpace(yeniSifre);
+
+        // Şifre kurallara uymuyorsa hiçbir şeyi kaydetmeden geri dön.
+        if (sifreDegisecek)
+        {
+            foreach (var dogrulayici in kullaniciYoneticisi.PasswordValidators)
+            {
+                var kontrol = await dogrulayici.ValidateAsync(kullaniciYoneticisi, kullanici, yeniSifre);
+                if (!kontrol.Succeeded)
+                    return kontrol;
+            }
+        }
+
+        kullanici.AdSoyad = adSoyad;
+        kullanici.Email = eposta;
+        kullanici.UserName = eposta;
+        var sonuc = await kullaniciYoneticisi.UpdateAsync(kullanici);
+        if (!sonuc.Succeeded || !sifreDegisecek)
+            return sonuc;
+
+        var token = await kullaniciYoneticisi.GeneratePasswordResetTokenAsync(kullanici);
+        return await kullaniciYoneticisi.ResetPasswordAsync(kullanici, token, yeniSifre!);
+    }
+
+    public Task<IdentityResult> SilAsync(Kullanici kullanici) => kullaniciYoneticisi.DeleteAsync(kullanici);
+}
+
+public static class YardimciUzantilar
+{
+    public static void IdentityHatalariniEkle(this ModelStateDictionary modelState, IdentityResult sonuc)
+    {
+        foreach (var hata in sonuc.Errors)
+            modelState.AddModelError(string.Empty, hata.Description);
+    }
+
+    // Giriş yapmış kullanıcının danışman kaydının Id'si; danışman değilse null.
+    public static Task<int?> DanismanIdAsync(this AppDbContext db, string? kullaniciId) =>
+        db.Danismanlar.Where(d => d.KullaniciId == kullaniciId).Select(d => (int?)d.Id).FirstOrDefaultAsync();
+}

@@ -1,0 +1,35 @@
+html {
+  font-size: 15px;
+}
+
+body {
+  background-color: #f5f7fb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > .container {
+  flex: 1;
+}
+
+.kart {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: .5rem;
+  padding: 1.25rem;
+}
+
+.sayi-karti .deger {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.gorusme-notu {
+  white-space: pre-line;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}

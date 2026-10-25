@@ -1,0 +1,10 @@
+@model OgrenciDetayModel
+@{
+    ViewData["Title"] = Model.Ogrenci.AdSoyad;
+}
+
+<nav class="mb-2 small">
+    <a asp-action="Index">&larr; Öğrenci listesine dön</a>
+</nav>
+
+<partial name="_OgrenciDetay" model="Model" />
