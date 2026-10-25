@@ -38,6 +38,15 @@ Bu bilgiler `OgrenciDanismanlik/appsettings.json` içindeki `VarsayilanAdmin` b�
 dotnet run --project OgrenciDanismanlik -c Release
 ```
 
+## Tema
+
+Arayüz Konya Selçuk Üniversitesi için açık temalı olarak tasarlandı.
+
+- Lacivert `#1C458B`: selcuk.edu.tr tema rengi. Sarı `#FCC917`: resmi amblemden ölçüldü. Sarı yalnızca vurgu olarak kullanılır.
+- Logo: `wwwroot/img/selcuk-logo.png`, selcuk.edu.tr Görsel Kimlik > Standartlar sayfasındaki resmi PNG. `selcuk-amblem.png` ve `favicon.png` bundan kırpıldı.
+- Başlıklarda logodaki serif harflere uyumlu Cinzel, metinlerde Inter kullanılır.
+- Figma tasarım dosyası (renk değişkenleri, yazı stilleri, bileşenler, 3 ekran): https://www.figma.com/design/ADJ4JOakmE4nm59rBwUPix
+
 ## Proje yapısı
 
 ```

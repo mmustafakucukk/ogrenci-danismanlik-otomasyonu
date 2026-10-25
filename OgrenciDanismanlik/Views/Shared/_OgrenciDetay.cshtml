@@ -248,8 +248,8 @@
                 data: {
                     labels: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Donem))),
                     datasets: [
-                        { label: 'Dönem ortalaması', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.DonemOrt))), borderColor: '#a5b4fc', backgroundColor: '#a5b4fc', borderDash: [5, 4], tension: .3, pointRadius: 4 },
-                        { label: 'GANO', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Gano))), borderColor: '#4f46e5', backgroundColor: '#4f46e5', tension: .3, pointRadius: 5, borderWidth: 3 }
+                        { label: 'Dönem ortalaması', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.DonemOrt))), borderColor: '#fcc917', backgroundColor: '#fcc917', borderDash: [5, 4], tension: .3, pointRadius: 4 },
+                        { label: 'GANO', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Gano))), borderColor: '#1c458b', backgroundColor: '#1c458b', tension: .3, pointRadius: 5, borderWidth: 3 }
                     ]
                 },
                 options: {

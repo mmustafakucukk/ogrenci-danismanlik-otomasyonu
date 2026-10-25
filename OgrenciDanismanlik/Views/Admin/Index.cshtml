@@ -138,7 +138,7 @@
                     type: 'bar',
                     data: {
                         labels: @Html.Raw(JsonSerializer.Serialize(Model.DanismanAdlari)),
-                        datasets: [{ label: 'Öğrenci', data: @Html.Raw(JsonSerializer.Serialize(Model.DanismanOgrenciSayilari)), backgroundColor: '#6366f1', borderRadius: 6, maxBarThickness: 28 }]
+                        datasets: [{ label: 'Öğrenci', data: @Html.Raw(JsonSerializer.Serialize(Model.DanismanOgrenciSayilari)), backgroundColor: '#1c458b', borderRadius: 6, maxBarThickness: 28 }]
                     },
                     options: {
                         indexAxis: 'y', maintainAspectRatio: false,
@@ -156,7 +156,7 @@
                         labels: @Html.Raw(JsonSerializer.Serialize(GanoHesaplayici.GanoAraliklari)),
                         datasets: [{
                             label: 'Öğrenci', data: @Html.Raw(JsonSerializer.Serialize(Model.GanoDagilimi)),
-                            backgroundColor: ['#ef4444', '#3b82f6', '#3b82f6', '#22c55e', '#22c55e'], borderRadius: 6, maxBarThickness: 48
+                            backgroundColor: ['#dc2626', '#1c458b', '#1c458b', '#16a34a', '#16a34a'], borderRadius: 6, maxBarThickness: 48
                         }]
                     },
                     options: {
