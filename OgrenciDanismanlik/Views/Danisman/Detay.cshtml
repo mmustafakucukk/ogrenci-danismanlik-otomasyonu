@@ -3,8 +3,13 @@
     ViewData["Title"] = Model.Ogrenci.AdSoyad;
 }
 
-<nav class="mb-2 small">
-    <a asp-action="Index">&larr; Öğrenci listesine dön</a>
-</nav>
+@if (User.IsInRole(Roller.Admin))
+{
+    <a asp-controller="AdminOgrenci" asp-action="Index" class="geri-link"><i class="bi bi-arrow-left"></i> Öğrenci listesine dön</a>
+}
+else
+{
+    <a asp-action="Index" class="geri-link"><i class="bi bi-arrow-left"></i> Öğrencilerime dön</a>
+}
 
 <partial name="_OgrenciDetay" model="Model" />

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Öğrenci Danışmanlık</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="giris-sayfasi">
+        <section class="giris-tanitim">
+            <div class="kenar-logo p-0">
+                <span class="logo-ikon"><i class="bi bi-mortarboard-fill"></i></span>
+                <span>Öğrenci Danışmanlık</span>
+            </div>
+            <h1>Danışmanlık süreçleri tek yerde.</h1>
+            <p class="mb-2">Öğrenci bilgileri, dersler, notlar ve görüşme kayıtları danışmanlar için düzenli ve her an erişilebilir.</p>
+            <div class="d-none d-md-block">
+                <div class="ozellik"><i class="bi bi-people"></i><div>Danışmanlar yalnızca kendi öğrencilerini görür ve yönetir.</div></div>
+                <div class="ozellik"><i class="bi bi-graph-up"></i><div>Dersler, harf notları ve GANO otomatik hesaplanır.</div></div>
+                <div class="ozellik"><i class="bi bi-chat-square-text"></i><div>Her görüşme tarihiyle birlikte kayıt altına alınır.</div></div>
+            </div>
+        </section>
+        <section class="giris-form-alani">
+            @RenderBody()
+        </section>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

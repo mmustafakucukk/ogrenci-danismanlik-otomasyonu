@@ -1,33 +1,37 @@
 @model GirisModel
 @{
+    Layout = "_GirisLayout";
     ViewData["Title"] = "Giriş";
 }
 
-<div class="row justify-content-center mt-4">
-    <div class="col-sm-9 col-md-6 col-lg-4">
-        <div class="kart">
-            <h1 class="h4 mb-1">Giriş yap</h1>
-            <p class="text-muted small mb-3">Hesabınız yoksa okul yöneticinizle iletişime geçin.</p>
-            <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
-                <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-                <div class="mb-3">
-                    <label asp-for="Eposta" class="form-label"></label>
-                    <input asp-for="Eposta" class="form-control" autocomplete="username" autofocus />
-                    <span asp-validation-for="Eposta" class="text-danger small"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="Sifre" class="form-label"></label>
-                    <input asp-for="Sifre" class="form-control" autocomplete="current-password" />
-                    <span asp-validation-for="Sifre" class="text-danger small"></span>
-                </div>
-                <div class="form-check mb-3">
-                    <input asp-for="BeniHatirla" class="form-check-input" />
-                    <label asp-for="BeniHatirla" class="form-check-label"></label>
-                </div>
-                <button type="submit" class="btn btn-primary w-100">Giriş yap</button>
-            </form>
+<div class="kart">
+    <h2 class="h4 mb-1">Hoş geldiniz</h2>
+    <p class="text-muted small mb-4">Devam etmek için hesabınızla giriş yapın.</p>
+    <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="Eposta" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-envelope text-muted"></i></span>
+                <input asp-for="Eposta" class="form-control" autocomplete="username" placeholder="ornek@okul.edu.tr" autofocus />
+            </div>
+            <span asp-validation-for="Eposta" class="text-danger small"></span>
         </div>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Sifre" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-lock text-muted"></i></span>
+                <input asp-for="Sifre" class="form-control" autocomplete="current-password" />
+            </div>
+            <span asp-validation-for="Sifre" class="text-danger small"></span>
+        </div>
+        <div class="form-check mb-4">
+            <input asp-for="BeniHatirla" class="form-check-input" />
+            <label asp-for="BeniHatirla" class="form-check-label"></label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2">Giriş yap</button>
+    </form>
+    <p class="text-muted small text-center mt-4 mb-0">Hesabınız yoksa okul yöneticinizle iletişime geçin.</p>
 </div>
 
 @section Scripts {

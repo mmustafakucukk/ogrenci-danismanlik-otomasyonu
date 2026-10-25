@@ -3,34 +3,40 @@
     ViewData["Title"] = "Dersler";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Dersler</h1>
-    <a asp-action="Ekle" class="btn btn-primary">Yeni ders</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>Dersler</h1>
+        <p>Danışmanların öğrencilere atayabileceği ders listesi.</p>
+    </div>
+    <a asp-action="Ekle" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni ders</a>
 </div>
 
-<div class="kart">
+<div class="kart kart-tablo">
     @if (Model.Count == 0)
     {
-        <p class="text-muted mb-0">Henüz ders eklenmedi. Danışmanlar öğrencilere ders atayabilmek için önce burada ders tanımlayın.</p>
+        <div class="bos-durum">
+            <i class="bi bi-journal-bookmark"></i>
+            <p>Henüz ders eklenmedi. Danışmanlar öğrencilere ders atayabilmek için önce burada ders tanımlayın.</p>
+        </div>
     }
     else
     {
         <div class="table-responsive">
-            <table class="table mb-0">
+            <table class="table table-hover">
                 <thead>
-                    <tr><th>Kod</th><th>Ders Adı</th><th class="text-end">AKTS</th><th></th></tr>
+                    <tr><th>Kod</th><th>Ders adı</th><th class="text-end">AKTS</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach (var d in Model)
                     {
                         <tr>
-                            <td>@d.DersKodu</td>
+                            <td><span class="badge text-bg-light border fw-semibold">@d.DersKodu</span></td>
                             <td>@d.DersAdi</td>
                             <td class="text-end">@d.Kredi</td>
                             <td class="text-end text-nowrap">
-                                <a asp-action="Duzenle" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                                <a asp-action="Duzenle" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
                                 <form asp-action="Sil" asp-route-id="@d.Id" method="post" class="d-inline" data-onay="@d.DersKodu dersi silinsin mi?">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

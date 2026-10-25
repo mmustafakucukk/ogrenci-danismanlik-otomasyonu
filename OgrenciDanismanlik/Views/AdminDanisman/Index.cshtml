@@ -3,37 +3,50 @@
     ViewData["Title"] = "Danışmanlar";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Danışmanlar</h1>
-    <a asp-action="Ekle" class="btn btn-primary">Yeni danışman</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>Danışmanlar</h1>
+        <p>Danışman hesaplarını oluşturun ve düzenleyin.</p>
+    </div>
+    <a asp-action="Ekle" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni danışman</a>
 </div>
 
-<div class="kart">
+<div class="kart kart-tablo">
     @if (Model.Count == 0)
     {
-        <p class="text-muted mb-0">Henüz danışman eklenmedi.</p>
+        <div class="bos-durum"><i class="bi bi-person-badge"></i><p>Henüz danışman eklenmedi.</p></div>
     }
     else
     {
         <div class="table-responsive">
-            <table class="table mb-0">
+            <table class="table table-hover">
                 <thead>
-                    <tr><th>Ad Soyad</th><th>Bölüm</th><th>E-posta</th><th>Telefon</th><th class="text-end">Öğrenci</th><th></th></tr>
+                    <tr><th>Danışman</th><th class="d-none d-lg-table-cell">Bölüm</th><th class="d-none d-md-table-cell">İletişim</th><th class="text-end">Öğrenci</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach (var d in Model)
                     {
                         <tr>
-                            <td>@d.GorunenAd</td>
-                            <td>@d.Bolum</td>
-                            <td>@d.Kullanici?.Email</td>
-                            <td>@d.Telefon</td>
-                            <td class="text-end">@d.Ogrenciler.Count</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    @Gorunum.Avatar(d.Kullanici?.AdSoyad)
+                                    <div>
+                                        <div class="fw-medium">@d.Kullanici?.AdSoyad</div>
+                                        <div class="small text-muted">@d.Unvan</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-lg-table-cell">@d.Bolum</td>
+                            <td class="d-none d-md-table-cell">
+                                <div class="small">@d.Kullanici?.Email</div>
+                                <div class="small text-muted">@d.Telefon</div>
+                            </td>
+                            <td class="text-end"><span class="badge rounded-pill text-bg-light border">@d.Ogrenciler.Count</span></td>
                             <td class="text-end text-nowrap">
-                                <a asp-action="Duzenle" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                                <a asp-action="Duzenle" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
                                 <form asp-action="Sil" asp-route-id="@d.Id" method="post" class="d-inline"
                                       data-onay="@d.GorunenAd silinsin mi? Öğrencileri danışmansız kalır, görüşme kayıtları korunur.">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

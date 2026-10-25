@@ -4,8 +4,13 @@
     ViewData["Title"] = yeni ? "Yeni Görüşme" : "Görüşmeyi Düzenle";
 }
 
-<h1 class="h3 mb-1">@ViewData["Title"]</h1>
-<p class="text-muted mb-3">@ViewData["Ogrenci"]</p>
+<a asp-controller="Danisman" asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="gorusmeler" class="geri-link"><i class="bi bi-arrow-left"></i> @ViewData["Ogrenci"]</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>@ViewData["Ogrenci"] ile yapılan görüşmenin kaydı.</p>
+    </div>
+</div>
 
 <div class="kart">
     <form asp-action="@(yeni ? "Ekle" : "Duzenle")" asp-route-id="@(yeni ? null : Model.Id)" method="post">
@@ -29,7 +34,7 @@
             </div>
         </div>
         <div class="mt-4">
-            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
             <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="gorusmeler" class="btn btn-link">Vazgeç</a>
         </div>
     </form>

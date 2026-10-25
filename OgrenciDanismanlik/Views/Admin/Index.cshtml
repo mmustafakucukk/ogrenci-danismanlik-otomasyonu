@@ -1,51 +1,104 @@
+@using System.Text.Json
 @model AdminPanoModel
 @{
     ViewData["Title"] = "Pano";
 }
 
-<h1 class="h3 mb-4">Pano</h1>
+<div class="sayfa-basligi">
+    <div>
+        <h1>Pano</h1>
+        <p>Danışmanlık sisteminin genel durumu.</p>
+    </div>
+</div>
 
 <div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        <a asp-controller="AdminDanisman" asp-action="Index" class="kart sayi-karti d-block text-decoration-none text-body">
-            <div class="text-muted small">Danışman</div>
-            <div class="deger">@Model.DanismanSayisi</div>
+    <div class="col-6 col-xl-3">
+        <a asp-controller="AdminDanisman" asp-action="Index" class="kart sayi-karti">
+            <span class="ikon ikon-mor"><i class="bi bi-person-badge"></i></span>
+            <div>
+                <div class="etiket">Danışman</div>
+                <div class="deger">@Model.DanismanSayisi</div>
+            </div>
         </a>
     </div>
-    <div class="col-6 col-lg-3">
-        <a asp-controller="AdminOgrenci" asp-action="Index" class="kart sayi-karti d-block text-decoration-none text-body">
-            <div class="text-muted small">Öğrenci</div>
-            <div class="deger">@Model.OgrenciSayisi</div>
-            @if (Model.DanismansizOgrenciSayisi > 0)
-            {
-                <div class="small text-warning-emphasis">@Model.DanismansizOgrenciSayisi öğrencinin danışmanı yok</div>
-            }
+    <div class="col-6 col-xl-3">
+        <a asp-controller="AdminOgrenci" asp-action="Index" class="kart sayi-karti">
+            <span class="ikon ikon-yesil"><i class="bi bi-people"></i></span>
+            <div>
+                <div class="etiket">Öğrenci</div>
+                <div class="deger">@Model.OgrenciSayisi</div>
+                @if (Model.DanismansizOgrenciSayisi > 0)
+                {
+                    <div class="ek"><i class="bi bi-exclamation-circle"></i> @Model.DanismansizOgrenciSayisi danışmansız</div>
+                }
+            </div>
         </a>
     </div>
-    <div class="col-6 col-lg-3">
-        <a asp-controller="Ders" asp-action="Index" class="kart sayi-karti d-block text-decoration-none text-body">
-            <div class="text-muted small">Ders</div>
-            <div class="deger">@Model.DersSayisi</div>
+    <div class="col-6 col-xl-3">
+        <a asp-controller="Ders" asp-action="Index" class="kart sayi-karti">
+            <span class="ikon ikon-mavi"><i class="bi bi-journal-bookmark"></i></span>
+            <div>
+                <div class="etiket">Ders</div>
+                <div class="deger">@Model.DersSayisi</div>
+            </div>
         </a>
     </div>
-    <div class="col-6 col-lg-3">
+    <div class="col-6 col-xl-3">
         <div class="kart sayi-karti">
-            <div class="text-muted small">Görüşme kaydı</div>
-            <div class="deger">@Model.GorusmeSayisi</div>
+            <span class="ikon ikon-turuncu"><i class="bi bi-chat-square-text"></i></span>
+            <div>
+                <div class="etiket">Görüşme kaydı</div>
+                <div class="deger">@Model.GorusmeSayisi</div>
+            </div>
         </div>
     </div>
 </div>
 
-<div class="kart">
-    <h2 class="h5 mb-3">Son görüşmeler</h2>
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="kart h-100">
+            <div class="kart-baslik"><h2>Danışman başına öğrenci</h2></div>
+            @if (Model.DanismanAdlari.Count == 0)
+            {
+                <div class="bos-durum"><i class="bi bi-bar-chart"></i><p>Henüz danışman yok.</p></div>
+            }
+            else
+            {
+                <div class="grafik"><canvas id="danismanGrafigi" aria-label="Danışman başına öğrenci sayısı grafiği" role="img"></canvas></div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="kart h-100">
+            <div class="kart-baslik">
+                <h2>GANO dağılımı</h2>
+                @if (Model.NotuOlmayanOgrenciSayisi > 0)
+                {
+                    <span class="small text-muted">@Model.NotuOlmayanOgrenciSayisi öğrencinin henüz notu yok</span>
+                }
+            </div>
+            @if (Model.GanoDagilimi.Sum() == 0)
+            {
+                <div class="bos-durum"><i class="bi bi-bar-chart"></i><p>Notu girilmiş öğrenci yok.</p></div>
+            }
+            else
+            {
+                <div class="grafik"><canvas id="ganoGrafigi" aria-label="GANO dağılımı grafiği" role="img"></canvas></div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="kart kart-tablo">
+    <div class="kart-baslik px-3 pt-3 mb-2"><h2>Son görüşmeler</h2></div>
     @if (Model.SonGorusmeler.Count == 0)
     {
-        <p class="text-muted mb-0">Henüz görüşme kaydı yok.</p>
+        <div class="bos-durum"><i class="bi bi-chat-square"></i><p>Henüz görüşme kaydı yok.</p></div>
     }
     else
     {
         <div class="table-responsive">
-            <table class="table table-sm mb-0">
+            <table class="table table-hover">
                 <thead>
                     <tr><th>Tarih</th><th>Öğrenci</th><th>Danışman</th><th>Konu</th></tr>
                 </thead>
@@ -53,8 +106,12 @@
                     @foreach (var g in Model.SonGorusmeler)
                     {
                         <tr>
-                            <td class="text-nowrap">@g.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
-                            <td><a asp-controller="Danisman" asp-action="Detay" asp-route-id="@g.OgrenciId" asp-fragment="gorusmeler">@g.Ogrenci?.AdSoyad</a></td>
+                            <td class="text-nowrap text-muted">@g.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@g.OgrenciId" asp-fragment="gorusmeler" class="d-flex align-items-center gap-2 text-decoration-none">
+                                    @Gorunum.Avatar(g.Ogrenci?.AdSoyad) <span class="fw-medium">@g.Ogrenci?.AdSoyad</span>
+                                </a>
+                            </td>
                             <td>@(g.Danisman?.GorunenAd ?? "—")</td>
                             <td>@g.Konu</td>
                         </tr>
@@ -64,3 +121,51 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        // Etiket genişlikleri doğru ölçülsün diye grafikler yazı tipi yüklendikten sonra çizilir.
+        document.fonts.ready.then(function () {
+            if (!window.Chart) return;
+            Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+            Chart.defaults.color = '#6b7280';
+            var tamSayi = { precision: 0 };
+
+            var danisman = document.getElementById('danismanGrafigi');
+            if (danisman) {
+                new Chart(danisman, {
+                    type: 'bar',
+                    data: {
+                        labels: @Html.Raw(JsonSerializer.Serialize(Model.DanismanAdlari)),
+                        datasets: [{ label: 'Öğrenci', data: @Html.Raw(JsonSerializer.Serialize(Model.DanismanOgrenciSayilari)), backgroundColor: '#6366f1', borderRadius: 6, maxBarThickness: 28 }]
+                    },
+                    options: {
+                        indexAxis: 'y', maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { x: { beginAtZero: true, ticks: tamSayi, grid: { color: '#f3f4f6' } }, y: { grid: { display: false } } }
+                    }
+                });
+            }
+
+            var gano = document.getElementById('ganoGrafigi');
+            if (gano) {
+                new Chart(gano, {
+                    type: 'bar',
+                    data: {
+                        labels: @Html.Raw(JsonSerializer.Serialize(GanoHesaplayici.GanoAraliklari)),
+                        datasets: [{
+                            label: 'Öğrenci', data: @Html.Raw(JsonSerializer.Serialize(Model.GanoDagilimi)),
+                            backgroundColor: ['#ef4444', '#3b82f6', '#3b82f6', '#22c55e', '#22c55e'], borderRadius: 6, maxBarThickness: 48
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: tamSayi, grid: { color: '#f3f4f6' } }, x: { grid: { display: false } } }
+                    }
+                });
+            }
+        });
+    </script>
+}

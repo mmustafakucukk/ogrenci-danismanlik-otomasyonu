@@ -32,6 +32,12 @@ Bu bilgiler `OgrenciDanismanlik/appsettings.json` içindeki `VarsayilanAdmin` b�
 
 Şifre kuralı: en az 6 karakter, en az bir küçük harf ve bir rakam.
 
+**"Uygulama Denetimi ilkesi bu dosyayı engelledi" hatası:** Windows'ta Smart App Control açıksa, derlenen DLL bazen engellenebiliyor. Release modunda çalıştırmak farklı bir DLL ürettiği için genelde sorunu çözer:
+
+```bash
+dotnet run --project OgrenciDanismanlik -c Release
+```
+
 ## Proje yapısı
 
 ```

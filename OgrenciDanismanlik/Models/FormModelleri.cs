@@ -149,4 +149,10 @@ public class AdminPanoModel
     public int DersSayisi { get; init; }
     public int GorusmeSayisi { get; init; }
     public List<Gorusme> SonGorusmeler { get; init; } = [];
+
+    // Grafikler
+    public List<string> DanismanAdlari { get; init; } = [];
+    public List<int> DanismanOgrenciSayilari { get; init; } = [];
+    public int[] GanoDagilimi { get; init; } = new int[5];
+    public int NotuOlmayanOgrenciSayisi { get; init; }
 }

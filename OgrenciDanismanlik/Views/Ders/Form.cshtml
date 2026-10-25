@@ -4,7 +4,13 @@
     ViewData["Title"] = yeni ? "Yeni Ders" : "Ders Düzenle";
 }
 
-<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<a asp-action="Index" class="geri-link"><i class="bi bi-arrow-left"></i> Dersler</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Ders kodu küçük harfle yazılsa da büyük harfe çevrilerek kaydedilir.</p>
+    </div>
+</div>
 
 <div class="kart">
     <form asp-action="@(yeni ? "Ekle" : "Duzenle")" method="post">
@@ -27,7 +33,7 @@
             </div>
         </div>
         <div class="mt-4">
-            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
             <a asp-action="Index" class="btn btn-link">Vazgeç</a>
         </div>
     </form>

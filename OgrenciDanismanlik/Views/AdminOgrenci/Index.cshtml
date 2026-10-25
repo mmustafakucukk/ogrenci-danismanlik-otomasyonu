@@ -3,41 +3,54 @@
     ViewData["Title"] = "Öğrenciler";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h3 mb-0">Öğrenciler</h1>
-    <div class="d-flex gap-2">
-        <form asp-action="Index" method="get" class="d-flex gap-2">
-            <input name="q" value="@ViewData["Arama"]" class="form-control" placeholder="Ad veya numara ara" />
-            <button type="submit" class="btn btn-outline-secondary">Ara</button>
+<div class="sayfa-basligi">
+    <div>
+        <h1>Öğrenciler</h1>
+        <p>Öğrenci hesaplarını yönetin ve danışman atayın.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <form asp-action="Index" method="get" class="d-flex gap-2" role="search">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                <input name="q" value="@ViewData["Arama"]" class="form-control" placeholder="Ad veya numara ara" aria-label="Öğrenci ara" />
+            </div>
+            <button type="submit" class="btn btn-outline-primary">Ara</button>
         </form>
-        <a asp-action="Ekle" class="btn btn-primary text-nowrap">Yeni öğrenci</a>
+        <a asp-action="Ekle" class="btn btn-primary text-nowrap"><i class="bi bi-plus-lg"></i> Yeni öğrenci</a>
     </div>
 </div>
 
-<div class="kart">
+<div class="kart kart-tablo">
     @if (Model.Count == 0)
     {
-        <p class="text-muted mb-0">Öğrenci bulunamadı.</p>
+        <div class="bos-durum"><i class="bi bi-people"></i><p>Öğrenci bulunamadı.</p></div>
     }
     else
     {
         <div class="table-responsive">
-            <table class="table mb-0">
+            <table class="table table-hover">
                 <thead>
-                    <tr><th>No</th><th>Ad Soyad</th><th>Bölüm</th><th>Sınıf</th><th>Danışman</th><th></th></tr>
+                    <tr><th>Öğrenci</th><th class="d-none d-lg-table-cell">Bölüm</th><th class="d-none d-lg-table-cell">Sınıf</th><th class="d-none d-md-table-cell">Danışman</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach (var o in Model)
                     {
                         <tr>
-                            <td>@o.OgrenciNo</td>
-                            <td><a asp-controller="Danisman" asp-action="Detay" asp-route-id="@o.Id">@o.AdSoyad</a></td>
-                            <td>@o.Bolum</td>
-                            <td>@o.Sinif</td>
                             <td>
+                                <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@o.Id" class="d-flex align-items-center gap-2 text-decoration-none text-body">
+                                    @Gorunum.Avatar(o.AdSoyad)
+                                    <div>
+                                        <div class="fw-medium">@o.AdSoyad</div>
+                                        <div class="small text-muted">@o.OgrenciNo</div>
+                                    </div>
+                                </a>
+                            </td>
+                            <td class="d-none d-lg-table-cell">@o.Bolum</td>
+                            <td class="d-none d-lg-table-cell">@o.Sinif</td>
+                            <td class="d-none d-md-table-cell">
                                 @if (o.Danisman is null)
                                 {
-                                    <span class="badge text-bg-warning">Atanmamış</span>
+                                    <span class="badge rounded-pill text-bg-warning"><i class="bi bi-exclamation-circle"></i> Atanmamış</span>
                                 }
                                 else
                                 {
@@ -45,10 +58,11 @@
                                 }
                             </td>
                             <td class="text-end text-nowrap">
-                                <a asp-action="Duzenle" asp-route-id="@o.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                                <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary" title="Öğrenci kartı" aria-label="Öğrenci kartı"><i class="bi bi-eye"></i></a>
+                                <a asp-action="Duzenle" asp-route-id="@o.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
                                 <form asp-action="Sil" asp-route-id="@o.Id" method="post" class="d-inline"
                                       data-onay="@o.AdSoyad silinsin mi? Dersleri ve görüşme kayıtları da silinecek.">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

@@ -5,8 +5,13 @@
 
 <div class="row justify-content-center">
     <div class="col-sm-9 col-md-6 col-lg-5">
+        <div class="sayfa-basligi">
+            <div>
+                <h1>Şifre değiştir</h1>
+                <p>Hesabınızın giriş şifresini güncelleyin.</p>
+            </div>
+        </div>
         <div class="kart">
-            <h1 class="h4 mb-3">Şifre değiştir</h1>
             <form asp-action="SifreDegistir" method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
                 <div class="mb-3">
@@ -25,7 +30,7 @@
                     <input asp-for="YeniSifreTekrar" class="form-control" autocomplete="new-password" />
                     <span asp-validation-for="YeniSifreTekrar" class="text-danger small"></span>
                 </div>
-                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
                 <a asp-controller="Home" asp-action="Index" class="btn btn-link">Vazgeç</a>
             </form>
         </div>

@@ -3,7 +3,13 @@
     ViewData["Title"] = "Öğrenci Bilgilerini Düzenle";
 }
 
-<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<a asp-action="Detay" asp-route-id="@Model.Id" class="geri-link"><i class="bi bi-arrow-left"></i> @Model.Ad @Model.Soyad</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Öğrencinin okul ve iletişim bilgileri.</p>
+    </div>
+</div>
 
 <div class="kart">
     <form asp-action="BilgiDuzenle" method="post">
@@ -46,7 +52,7 @@
             </div>
         </div>
         <div class="mt-4">
-            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
             <a asp-action="Detay" asp-route-id="@Model.Id" class="btn btn-link">Vazgeç</a>
         </div>
     </form>
