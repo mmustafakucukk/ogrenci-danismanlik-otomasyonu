@@ -196,7 +196,7 @@
                 <h2>Görüşme geçmişi</h2>
                 @if (Model.GorusmeDuzenlenebilir)
                 {
-                    <a asp-controller="Gorusme" asp-action="Ekle" asp-route-ogrenciId="@o.Id" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Yeni görüşme</a>
+                    <a asp-controller="Gorusme" asp-action="Ekle" asp-route-ogrenciId="@o.Id" asp-route-donus="ogrenci" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Yeni görüşme</a>
                 }
             </div>
             @if (gorusmeler.Count == 0)
@@ -208,23 +208,50 @@
                 <div class="zaman-cizelgesi">
                     @foreach (var g in gorusmeler)
                     {
-                        <div class="zaman-ogesi">
+                        <div class="zaman-ogesi@(g.Durum == GorusmeDurumu.Planlandi ? " planli" : g.Durum == GorusmeDurumu.IptalEdildi ? " iptal" : "")">
                             <div class="d-flex flex-wrap justify-content-between gap-2">
                                 <div>
-                                    <div class="tarih"><i class="bi bi-calendar3"></i> @g.Tarih.ToString("dd MMMM yyyy, HH:mm") · @(g.Danisman?.GorunenAd ?? "Eski danışman")</div>
-                                    <div class="fw-semibold mt-1">@g.Konu</div>
+                                    <div class="tarih">
+                                        <i class="bi bi-calendar3"></i> @g.Tarih.ToString("dd MMMM yyyy, HH:mm") · @(g.Danisman?.GorunenAd ?? "Eski danışman")
+                                        @if (!string.IsNullOrWhiteSpace(g.Yer))
+                                        {
+                                            <span>·</span>
+                                            @if (g.YerLinkMi)
+                                            {
+                                                <a href="@g.Yer" target="_blank" rel="noopener"><i class="bi bi-camera-video"></i> Çevrim içi</a>
+                                            }
+                                            else
+                                            {
+                                                <span><i class="bi bi-geo-alt"></i> @g.Yer</span>
+                                            }
+                                        }
+                                    </div>
+                                    <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
+                                        <span class="fw-semibold">@g.Konu</span>
+                                        @Gorunum.DurumRozeti(g.Durum)
+                                    </div>
                                 </div>
                                 @if (Model.GorusmeDuzenlenebilir)
                                 {
                                     <div class="text-nowrap">
-                                        <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@g.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
-                                        <form asp-controller="Gorusme" asp-action="Sil" asp-route-id="@g.Id" method="post" class="d-inline" data-onay="Bu görüşme kaydı silinsin mi?">
+                                        @if (g.Durum == GorusmeDurumu.Planlandi)
+                                        {
+                                            <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@g.Id" asp-route-tamamla="true" asp-route-donus="ogrenci" class="btn btn-sm btn-primary" title="Görüşmeyi tamamla ve not gir"><i class="bi bi-check2"></i> Tamamla</a>
+                                            <form asp-controller="Gorusme" asp-action="IptalEt" asp-route-id="@g.Id" asp-route-donus="ogrenci" method="post" class="d-inline" data-onay="Bu görüşme iptal edilsin mi?">
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="İptal et" aria-label="İptal et"><i class="bi bi-x-lg"></i></button>
+                                            </form>
+                                        }
+                                        <a asp-controller="Gorusme" asp-action="Duzenle" asp-route-id="@g.Id" asp-route-donus="ogrenci" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
+                                        <form asp-controller="Gorusme" asp-action="Sil" asp-route-id="@g.Id" asp-route-donus="ogrenci" method="post" class="d-inline" data-onay="Bu görüşme kaydı silinsin mi?">
                                             <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
                                         </form>
                                     </div>
                                 }
                             </div>
-                            <p class="gorusme-notu">@g.Not</p>
+                            @if (!string.IsNullOrWhiteSpace(g.Not))
+                            {
+                                <p class="gorusme-notu">@g.Not</p>
+                            }
                         </div>
                     }
                 </div>

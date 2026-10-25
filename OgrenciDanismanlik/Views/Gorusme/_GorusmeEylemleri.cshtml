@@ -1,0 +1,13 @@
+@model Gorusme
+
+@if (Model.Durum == GorusmeDurumu.Planlandi)
+{
+    <a asp-action="Duzenle" asp-route-id="@Model.Id" asp-route-tamamla="true" class="btn btn-sm btn-primary" title="Görüşmeyi tamamla ve not gir"><i class="bi bi-check2"></i> Tamamla</a>
+    <form asp-action="IptalEt" asp-route-id="@Model.Id" method="post" class="d-inline" data-onay="@Model.Ogrenci?.AdSoyad ile @Model.Tarih.ToString("dd MMMM HH:mm") görüşmesi iptal edilsin mi?">
+        <button type="submit" class="btn btn-sm btn-outline-secondary" title="İptal et" aria-label="İptal et"><i class="bi bi-x-lg"></i></button>
+    </form>
+}
+<a asp-action="Duzenle" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle" aria-label="Düzenle"><i class="bi bi-pencil"></i></a>
+<form asp-action="Sil" asp-route-id="@Model.Id" method="post" class="d-inline" data-onay="Bu görüşme kaydı silinsin mi?">
+    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil" aria-label="Sil"><i class="bi bi-trash"></i></button>
+</form>

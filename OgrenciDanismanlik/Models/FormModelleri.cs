@@ -141,8 +141,15 @@ public class OgrenciDetayModel
     public SelectList? DersSecenekleri { get; init; }
 }
 
+public class GorusmeListeModel
+{
+    public List<Gorusme> Yaklasan { get; init; } = [];
+    public List<Gorusme> Gecmis { get; init; } = [];
+}
+
 public class AdminPanoModel
 {
+    public int PlanliGorusmeSayisi { get; init; }
     public int DanismanSayisi { get; init; }
     public int OgrenciSayisi { get; init; }
     public int DanismansizOgrenciSayisi { get; init; }

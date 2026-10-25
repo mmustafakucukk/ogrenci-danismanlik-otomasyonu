@@ -1,41 +1,90 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
 @model Gorusme
 @{
     var yeni = Model.Id == 0;
-    ViewData["Title"] = yeni ? "Yeni Görüşme" : "Görüşmeyi Düzenle";
+    var tamamla = ViewData["Tamamla"] is true;
+    var donus = ViewData["Donus"] as string;
+    var ogrenciler = (SelectList)ViewData["Ogrenciler"]!;
+    ViewData["Title"] = tamamla ? "Görüşmeyi Tamamla" : yeni ? "Yeni Görüşme" : "Görüşmeyi Düzenle";
 }
 
-<a asp-controller="Danisman" asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="gorusmeler" class="geri-link"><i class="bi bi-arrow-left"></i> @ViewData["Ogrenci"]</a>
+@if (donus == "ogrenci")
+{
+    <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="gorusmeler" class="geri-link"><i class="bi bi-arrow-left"></i> @ViewData["OgrenciAdi"]</a>
+}
+else
+{
+    <a asp-action="Index" class="geri-link"><i class="bi bi-arrow-left"></i> Görüşmeler</a>
+}
 <div class="sayfa-basligi">
     <div>
         <h1>@ViewData["Title"]</h1>
-        <p>@ViewData["Ogrenci"] ile yapılan görüşmenin kaydı.</p>
+        <p>
+            @(tamamla ? "Görüşmede konuşulanları not olarak girin." : yeni ? "Öğrencinizle bir görüşme planlayın ya da yapılmış bir görüşmeyi kaydedin." : $"{ViewData["OgrenciAdi"]} ile görüşme.")
+        </p>
     </div>
 </div>
 
 <div class="kart">
-    <form asp-action="@(yeni ? "Ekle" : "Duzenle")" asp-route-id="@(yeni ? null : Model.Id)" method="post">
-        <input type="hidden" asp-for="OgrenciId" />
+    <form asp-action="@(yeni ? "Ekle" : "Duzenle")" asp-route-id="@(yeni ? null : Model.Id)" asp-route-donus="@donus" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
         <div class="row g-3">
-            <div class="col-md-4">
+            <div class="col-md-6">
+                <label asp-for="OgrenciId" class="form-label"></label>
+                @if (yeni)
+                {
+                    <select asp-for="OgrenciId" asp-items="ogrenciler" class="form-select">
+                        <option value="0">— Öğrenci seçin —</option>
+                    </select>
+                    <span asp-validation-for="OgrenciId" class="text-danger small"></span>
+                    @if (!ogrenciler.Any())
+                    {
+                        <div class="form-text text-warning-emphasis">Size atanmış öğrenci yok. Atama işlemini okul yöneticisi yapar.</div>
+                    }
+                }
+                else
+                {
+                    <input class="form-control" value="@ViewData["OgrenciAdi"]" readonly />
+                }
+            </div>
+            <div class="col-md-3">
                 <label asp-for="Tarih" class="form-label"></label>
                 <input asp-for="Tarih" class="form-control" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" />
                 <span asp-validation-for="Tarih" class="text-danger small"></span>
             </div>
-            <div class="col-md-8">
+            <div class="col-md-3">
+                <label asp-for="Durum" class="form-label"></label>
+                <select asp-for="Durum" asp-items="Html.GetEnumSelectList<GorusmeDurumu>()" class="form-select"></select>
+                <span asp-validation-for="Durum" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
                 <label asp-for="Konu" class="form-label"></label>
                 <input asp-for="Konu" class="form-control" placeholder="Örn. Ders seçimi, staj, devamsızlık" />
                 <span asp-validation-for="Konu" class="text-danger small"></span>
             </div>
+            <div class="col-md-6">
+                <label asp-for="Yer" class="form-label"></label>
+                <input asp-for="Yer" class="form-control" placeholder="Örn. B-214 ya da https://meet.google.com/..." />
+                <div class="form-text">Oda numarası ya da çevrim içi toplantı linki. Öğrenci bu bilgiyi görür.</div>
+                <span asp-validation-for="Yer" class="text-danger small"></span>
+            </div>
             <div class="col-12">
                 <label asp-for="Not" class="form-label"></label>
-                <textarea asp-for="Not" class="form-control" rows="8"></textarea>
-                <div class="form-text">Bu not öğrenci tarafından da görüntülenebilir.</div>
+                <textarea asp-for="Not" class="form-control" rows="7" autofocus="@tamamla"></textarea>
+                <div class="form-text">Planlı görüşmede boş bırakabilirsiniz; görüşme tamamlandığında zorunludur. Not öğrenci tarafından da görüntülenebilir.</div>
                 <span asp-validation-for="Not" class="text-danger small"></span>
             </div>
         </div>
         <div class="mt-4">
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
-            <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="gorusmeler" class="btn btn-link">Vazgeç</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> @(tamamla ? "Tamamla" : "Kaydet")</button>
+            @if (donus == "ogrenci")
+            {
+                <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="gorusmeler" class="btn btn-link">Vazgeç</a>
+            }
+            else
+            {
+                <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+            }
         </div>
     </form>
 </div>

@@ -47,7 +47,8 @@
                     @if (User.IsInRole(Roller.Danisman))
                     {
                         <div class="kenar-baslik">Danışmanlık</div>
-                        <a class="kenar-link@(Aktif("Danisman", "Gorusme"))" asp-controller="Danisman" asp-action="Index"><i class="bi bi-people"></i> Öğrencilerim</a>
+                        <a class="kenar-link@(Aktif("Danisman"))" asp-controller="Danisman" asp-action="Index"><i class="bi bi-people"></i> Öğrencilerim</a>
+                        <a class="kenar-link@(Aktif("Gorusme"))" asp-controller="Gorusme" asp-action="Index"><i class="bi bi-calendar-event"></i> Görüşmeler</a>
                     }
                     @if (User.IsInRole(Roller.Ogrenci))
                     {

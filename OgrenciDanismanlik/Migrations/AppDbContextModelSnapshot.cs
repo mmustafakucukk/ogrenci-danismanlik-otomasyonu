@@ -228,6 +228,11 @@ namespace OgrenciDanismanlik.Migrations
                     b.Property<int?>("DanismanId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Durum")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.Property<string>("Konu")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -242,6 +247,10 @@ namespace OgrenciDanismanlik.Migrations
 
                     b.Property<DateTime>("Tarih")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Yer")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("Id");
 

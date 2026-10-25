@@ -41,6 +41,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             .HasForeignKey(g => g.DanismanId)
             .OnDelete(DeleteBehavior.ClientSetNull);
 
+        // Bu alan eklenmeden önce girilen görüşmeler yapılmış görüşmelerdi.
+        builder.Entity<Gorusme>()
+            .Property(g => g.Durum)
+            .HasDefaultValue(GorusmeDurumu.Tamamlandi)
+            .HasSentinel((GorusmeDurumu)(-1));
+
         builder.Entity<Gorusme>()
             .HasOne(g => g.Ogrenci).WithMany(o => o.Gorusmeler)
             .HasForeignKey(g => g.OgrenciId)

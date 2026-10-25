@@ -653,6 +653,21 @@ a.sayi-karti:hover {
   border: 3px solid var(--renk-ana);
 }
 
+/* Planlı görüşme: içi boş halka; iptal: gri */
+.zaman-ogesi.planli::before {
+  background: #fff;
+}
+
+.zaman-ogesi.iptal::before {
+  background: #fff;
+  border-color: var(--renk-cizgi);
+}
+
+.zaman-ogesi.iptal .fw-semibold {
+  text-decoration: line-through;
+  color: var(--renk-soluk);
+}
+
 .zaman-ogesi .tarih {
   font-size: .8rem;
   color: var(--renk-soluk);
@@ -817,6 +832,32 @@ a.sayi-karti:hover {
   max-width: 400px;
   padding: 2rem;
   border-top: 3px solid var(--renk-altin);
+}
+
+/* Öğrenci paneli: yaklaşan görüşme */
+.yaklasan-gorusmeler {
+  border-left: 4px solid var(--renk-altin);
+}
+
+.tarih-kutu {
+  width: 3.5rem;
+  padding: .35rem 0;
+  border-radius: .6rem;
+  background: var(--renk-ana-acik);
+  color: var(--renk-ana);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.tarih-kutu .gun {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.tarih-kutu .ay {
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 /* Grafik kapsayıcı */

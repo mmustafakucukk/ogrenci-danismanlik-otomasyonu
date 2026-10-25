@@ -40,10 +40,12 @@ public class AdminController(AppDbContext db) : Controller
             OgrenciSayisi = ogrenciSayisi,
             DanismansizOgrenciSayisi = await db.Ogrenciler.CountAsync(o => o.DanismanId == null),
             DersSayisi = await db.Dersler.CountAsync(),
-            GorusmeSayisi = await db.Gorusmeler.CountAsync(),
+            GorusmeSayisi = await db.Gorusmeler.CountAsync(g => g.Durum == GorusmeDurumu.Tamamlandi),
+            PlanliGorusmeSayisi = await db.Gorusmeler.CountAsync(g => g.Durum == GorusmeDurumu.Planlandi),
             SonGorusmeler = await db.Gorusmeler
                 .Include(g => g.Ogrenci)
                 .Include(g => g.Danisman).ThenInclude(d => d!.Kullanici)
+                .Where(g => g.Durum == GorusmeDurumu.Tamamlandi)
                 .OrderByDescending(g => g.Tarih)
                 .Take(5)
                 .ToListAsync(),

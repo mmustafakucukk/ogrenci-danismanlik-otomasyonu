@@ -1,0 +1,56 @@
+@model List<Gorusme>
+
+@* Dar ekranda durum tarihin altına, butonlar öğrenci adının altına iner; tablo yana kaymaz. *@
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Öğrenci</th>
+                <th class="d-none d-md-table-cell">Konu</th>
+                <th class="d-none d-lg-table-cell">Yer</th>
+                <th class="d-none d-md-table-cell">Durum</th>
+                <th class="d-none d-md-table-cell"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var g in Model)
+            {
+                <tr>
+                    <td class="text-nowrap">
+                        <div class="fw-medium">@g.Tarih.ToString("dd MMMM yyyy")</div>
+                        <div class="small text-muted">@g.Tarih.ToString("dddd, HH:mm")</div>
+                        <div class="d-md-none mt-1">@Gorunum.DurumRozeti(g.Durum)</div>
+                    </td>
+                    <td>
+                        <a asp-controller="Danisman" asp-action="Detay" asp-route-id="@g.OgrenciId" asp-fragment="gorusmeler" class="d-flex align-items-center gap-2 text-decoration-none text-body">
+                            @Gorunum.Avatar(g.Ogrenci?.AdSoyad)
+                            <div>
+                                <div class="fw-medium">@g.Ogrenci?.AdSoyad</div>
+                                <div class="small text-muted d-md-none">@g.Konu</div>
+                            </div>
+                        </a>
+                        <div class="d-md-none mt-2 d-flex flex-wrap gap-1">
+                            <partial name="_GorusmeEylemleri" model="g" />
+                        </div>
+                    </td>
+                    <td class="d-none d-md-table-cell">@g.Konu</td>
+                    <td class="d-none d-lg-table-cell">
+                        @if (g.YerLinkMi)
+                        {
+                            <a href="@g.Yer" target="_blank" rel="noopener"><i class="bi bi-camera-video"></i> Çevrim içi</a>
+                        }
+                        else
+                        {
+                            @(g.Yer ?? "—")
+                        }
+                    </td>
+                    <td class="d-none d-md-table-cell">@Gorunum.DurumRozeti(g.Durum)</td>
+                    <td class="d-none d-md-table-cell text-end text-nowrap">
+                        <partial name="_GorusmeEylemleri" model="g" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

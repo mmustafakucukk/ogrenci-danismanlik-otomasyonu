@@ -6,9 +6,11 @@
 
     var satirlar = Model.Select(o =>
     {
-        var son = o.Gorusmeler.MaxBy(g => g.Tarih);
+        // "Son görüşme" yalnızca yapılmış görüşmelerden; planlı olan ayrıca gösterilir.
+        var son = o.Gorusmeler.Where(g => g.Durum == GorusmeDurumu.Tamamlandi).MaxBy(g => g.Tarih);
+        var planli = o.Gorusmeler.Where(g => g.Durum == GorusmeDurumu.Planlandi && g.Tarih >= DateTime.Today).MinBy(g => g.Tarih);
         int? gunOnce = son is null ? null : (DateTime.Today - son.Tarih.Date).Days;
-        return new { Ogrenci = o, Gano = GanoHesaplayici.Hesapla(o.Dersler), GunOnce = gunOnce };
+        return new { Ogrenci = o, Gano = GanoHesaplayici.Hesapla(o.Dersler), GunOnce = gunOnce, Planli = planli?.Tarih };
     }).ToList();
 
     var ganolar = satirlar.Where(s => s.Gano is not null).Select(s => s.Gano!.Value).ToList();
@@ -20,7 +22,7 @@
 @functions {
     private const int UzunSureGun = 30;
 
-    private static IHtmlContent GorusmeDurumu(int? gunOnce) => gunOnce switch
+    private static IHtmlContent SonGorusmeMetni(int? gunOnce) => gunOnce switch
     {
         null => new HtmlString("<span class=\"text-warning-emphasis\"><i class=\"bi bi-exclamation-circle\"></i> Hiç görüşülmedi</span>"),
         > UzunSureGun => new HtmlString($"<span class=\"text-warning-emphasis\"><i class=\"bi bi-clock-history\"></i> {gunOnce} gün önce</span>"),
@@ -83,9 +85,19 @@
             <div class="flex-grow-1" style="min-width: 0">
                 <div class="ad">@o.AdSoyad</div>
                 <div class="alt">@o.OgrenciNo · @o.Bolum · @o.Sinif. sınıf</div>
-                <div class="alt d-md-none mt-1">@GorusmeDurumu(s.GunOnce)</div>
+                <div class="alt d-md-none mt-1">@SonGorusmeMetni(s.GunOnce)</div>
+                @if (s.Planli is DateTime p)
+                {
+                    <div class="alt d-md-none"><span class="text-primary"><i class="bi bi-calendar-event"></i> Planlı: @p.ToString("dd MMMM HH:mm")</span></div>
+                }
             </div>
-            <div class="gorusme d-none d-md-block">@GorusmeDurumu(s.GunOnce)</div>
+            <div class="gorusme d-none d-md-block">
+                @SonGorusmeMetni(s.GunOnce)
+                @if (s.Planli is DateTime p2)
+                {
+                    <div><span class="text-primary"><i class="bi bi-calendar-event"></i> Planlı: @p2.ToString("dd MMMM HH:mm")</span></div>
+                }
+            </div>
             <div class="gano @Gorunum.GanoSinifi(s.Gano)" title="GANO">@Gorunum.GanoMetni(s.Gano)</div>
             <i class="bi bi-chevron-right text-muted"></i>
         </a>

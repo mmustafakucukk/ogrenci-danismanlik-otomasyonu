@@ -47,8 +47,12 @@
         <div class="kart sayi-karti">
             <span class="ikon ikon-turuncu"><i class="bi bi-chat-square-text"></i></span>
             <div>
-                <div class="etiket">Görüşme kaydı</div>
+                <div class="etiket">Yapılan görüşme</div>
                 <div class="deger">@Model.GorusmeSayisi</div>
+                @if (Model.PlanliGorusmeSayisi > 0)
+                {
+                    <div class="small text-primary"><i class="bi bi-calendar-event"></i> @Model.PlanliGorusmeSayisi planlı</div>
+                }
             </div>
         </div>
     </div>

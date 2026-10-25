@@ -42,6 +42,13 @@ public static class Gorunum
     public static IHtmlContent NotRozeti(string? harfNotu) =>
         new HtmlString($"<span class=\"not-rozeti {NotSinifi(harfNotu)}\">{HtmlEncoder.Default.Encode(harfNotu ?? "Devam")}</span>");
 
+    public static IHtmlContent DurumRozeti(GorusmeDurumu durum) => durum switch
+    {
+        GorusmeDurumu.Planlandi => new HtmlString("<span class=\"not-rozeti not-orta\"><i class=\"bi bi-calendar-event\"></i> Planlandı</span>"),
+        GorusmeDurumu.Tamamlandi => new HtmlString("<span class=\"not-rozeti not-iyi\"><i class=\"bi bi-check2\"></i> Tamamlandı</span>"),
+        _ => new HtmlString("<span class=\"not-rozeti not-yok\"><i class=\"bi bi-x\"></i> İptal edildi</span>"),
+    };
+
     public static string GanoSinifi(decimal? gano) => gano switch
     {
         null => "gano-yok",

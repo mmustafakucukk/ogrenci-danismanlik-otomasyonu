@@ -1,0 +1,41 @@
+@model GorusmeListeModel
+@{
+    ViewData["Title"] = "Görüşmeler";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Görüşmeler</h1>
+        <p>Öğrencilerinizle planladığınız ve yaptığınız görüşmeler.</p>
+    </div>
+    <a asp-action="Ekle" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni görüşme</a>
+</div>
+
+<div class="kart kart-tablo mb-4">
+    <div class="kart-baslik px-3 pt-3 mb-2">
+        <h2><i class="bi bi-calendar-event"></i> Yaklaşan görüşmeler</h2>
+        <span class="badge rounded-pill text-bg-light border">@Model.Yaklasan.Count</span>
+    </div>
+    @if (Model.Yaklasan.Count == 0)
+    {
+        <div class="bos-durum"><i class="bi bi-calendar"></i><p>Planlanmış görüşme yok. "Yeni görüşme" ile bir öğrencinizle görüşme açabilirsiniz.</p></div>
+    }
+    else
+    {
+        <partial name="_GorusmeTablosu" model="Model.Yaklasan" />
+    }
+</div>
+
+<div class="kart kart-tablo">
+    <div class="kart-baslik px-3 pt-3 mb-2">
+        <h2><i class="bi bi-clock-history"></i> Geçmiş görüşmeler</h2>
+    </div>
+    @if (Model.Gecmis.Count == 0)
+    {
+        <div class="bos-durum"><i class="bi bi-chat-square"></i><p>Henüz tamamlanmış ya da iptal edilmiş görüşme yok.</p></div>
+    }
+    else
+    {
+        <partial name="_GorusmeTablosu" model="Model.Gecmis" />
+    }
+</div>
