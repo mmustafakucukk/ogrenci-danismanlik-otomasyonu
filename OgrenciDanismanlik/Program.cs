@@ -37,6 +37,7 @@ builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "keys")));
 
 builder.Services.AddScoped<HesapServisi>();
+builder.Services.AddScoped<DanismanAktarici>();
 
 builder.Services.AddControllersWithViews(options =>
 {

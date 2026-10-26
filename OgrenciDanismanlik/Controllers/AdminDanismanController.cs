@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OgrenciDanismanlik.Data;
@@ -8,7 +9,7 @@ using OgrenciDanismanlik.Services;
 namespace OgrenciDanismanlik.Controllers;
 
 [Authorize(Roles = Roller.Admin)]
-public class AdminDanismanController(AppDbContext db, HesapServisi hesaplar) : Controller
+public class AdminDanismanController(AppDbContext db, HesapServisi hesaplar, DanismanAktarici aktarici, UserManager<Kullanici> kullaniciYoneticisi) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -21,6 +22,37 @@ public class AdminDanismanController(AppDbContext db, HesapServisi hesaplar) : C
     }
 
     public IActionResult Ekle() => View("Form", new DanismanFormModel());
+
+    public async Task<IActionResult> IceAktar() => View(await AktarmaOzetiAsync(new DanismanAktarmaModel()));
+
+    [HttpPost]
+    public async Task<IActionResult> IceAktar(DanismanAktarmaModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(await AktarmaOzetiAsync(model));
+
+        var sonuc = await aktarici.AktarAsync(model.BaslangicSifresi);
+        if (sonuc.Hatalar.Count > 0)
+        {
+            foreach (var hata in sonuc.Hatalar)
+                ModelState.AddModelError(string.Empty, hata);
+            ModelState.AddModelError(string.Empty, $"{sonuc.Eklenen} danışman eklendi, {sonuc.Hatalar.Count} kişi eklenemedi.");
+            return View(await AktarmaOzetiAsync(model));
+        }
+
+        TempData["Mesaj"] = $"{sonuc.Eklenen} danışman eklendi, {sonuc.Atlanan} kişi zaten kayıtlıydı.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    private async Task<DanismanAktarmaModel> AktarmaOzetiAsync(DanismanAktarmaModel model)
+    {
+        var liste = await aktarici.ListeyiOkuAsync();
+        var kayitli = await aktarici.KayitliEpostalarAsync();
+        model.Toplam = liste.Count;
+        model.ZatenKayitli = liste.Count(k => kayitli.Contains(kullaniciYoneticisi.NormalizeEmail(k.Eposta)));
+        model.Bolumler = liste.GroupBy(k => k.Bolum).Select(g => (g.Key, g.Count())).ToList();
+        return model;
+    }
 
     [HttpPost]
     public async Task<IActionResult> Ekle(DanismanFormModel model)

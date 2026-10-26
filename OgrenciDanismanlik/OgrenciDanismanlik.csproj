@@ -16,4 +16,9 @@
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Danışman içe aktarma listesi yayın paketine de girsin. -->
+    <Content Update="Data\teknoloji-fakultesi-danismanlar.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

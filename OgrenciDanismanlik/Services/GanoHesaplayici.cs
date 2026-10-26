@@ -14,6 +14,9 @@ public static class GanoHesaplayici
 
     public static bool GecerliMi(string? harfNotu) => harfNotu is null || Katsayilar.ContainsKey(harfNotu);
 
+    public static decimal? Katsayi(string? harfNotu) =>
+        harfNotu is not null && Katsayilar.TryGetValue(harfNotu, out var k) ? k : null;
+
     // Notu girilmiş derslerin kredi ağırlıklı ortalaması. Not yoksa null döner.
     // Ders tekrarları ayrı ayrı sayılır.
     public static decimal? Hesapla(IEnumerable<OgrenciDers> kayitlar)
@@ -53,8 +56,15 @@ public static class GanoHesaplayici
         return sonuc;
     }
 
+    // "2024-2025 Güz" -> 2025 (akademik yılın bitiş yılı, üniversitenin not ekranındaki gibi).
+    public static int? Yil(string donem)
+    {
+        var yillar = donem.Split(' ', 2)[0].Split('-');
+        return yillar.Length == 2 && int.TryParse(yillar[1], out var yil) ? yil : null;
+    }
+
     // "2025-2026 Güz" -> (2025, 0); biçime uymayan dönemler sona, alfabetik.
-    private static (int Yil, int Sira, string Metin) DonemSiraAnahtari(string donem)
+    public static (int Yil, int Sira, string Metin) DonemSiraAnahtari(string donem)
     {
         var parcalar = donem.Split(' ', 2);
         if (parcalar.Length == 2 && int.TryParse(parcalar[0].Split('-')[0], out var yil))

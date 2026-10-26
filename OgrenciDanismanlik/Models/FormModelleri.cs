@@ -72,6 +72,21 @@ public class DanismanFormModel
     public string? Sifre { get; set; }
 }
 
+public class DanismanAktarmaModel
+{
+    // Şifre kuralı Program.cs'teki Identity ayarlarıyla aynı.
+    [Display(Name = "Başlangıç şifresi")]
+    [Required(ErrorMessage = "{0} zorunludur.")]
+    [DataType(DataType.Password)]
+    [RegularExpression(@"^(?=.*[a-zçğıöşü])(?=.*\d).{6,}$", ErrorMessage = "Şifre en az 6 karakter olmalı, en az bir küçük harf ve bir rakam içermelidir.")]
+    public string BaslangicSifresi { get; set; } = "";
+
+    // Yalnızca gösterim için.
+    public int Toplam { get; set; }
+    public int ZatenKayitli { get; set; }
+    public List<(string Bolum, int Sayi)> Bolumler { get; set; } = [];
+}
+
 public class OgrenciFormModel
 {
     public int Id { get; set; }
@@ -139,6 +154,54 @@ public class OgrenciDetayModel
     public bool DersDuzenlenebilir { get; init; }
     public bool GorusmeDuzenlenebilir { get; init; }
     public SelectList? DersSecenekleri { get; init; }
+}
+
+// Öğrencinin not ekranı: her yarıyıl ayrı tablo.
+public class NotlarModel
+{
+    public required Ogrenci Ogrenci { get; init; }
+    public decimal? Gano { get; init; }
+    public List<YariyilNotlari> Yariyillar { get; init; } = [];
+}
+
+public record YariyilNotlari(string Donem, List<OgrenciDers> Dersler, decimal? Ortalama);
+
+// Danışmanın tek bir ders kaydının notlarını düzenlediği form.
+public class NotFormModel
+{
+    public int KayitId { get; set; }
+
+    // Yalnızca gösterim için.
+    public string OgrenciAdi { get; set; } = "";
+    public int OgrenciId { get; set; }
+    public string DersBilgisi { get; set; } = "";
+    public string Donem { get; set; } = "";
+
+    [Display(Name = "Ara Sınav 1")]
+    [Range(0, 100, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
+    public int? AraSinav1 { get; set; }
+
+    [Display(Name = "Ara Sınav 2")]
+    [Range(0, 100, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
+    public int? AraSinav2 { get; set; }
+
+    [Display(Name = "Genel Sınav")]
+    [Range(0, 100, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
+    public int? GenelSinav { get; set; }
+
+    [Display(Name = "Bütünleme")]
+    [Range(0, 100, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
+    public int? Butunleme { get; set; }
+
+    [Display(Name = "Tek Ders")]
+    [Range(0, 100, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
+    public int? TekDers { get; set; }
+
+    [Display(Name = "Muaf")]
+    public bool Muaf { get; set; }
+
+    [Display(Name = "Harf notu")]
+    public string? HarfNotu { get; set; }
 }
 
 public class GorusmeListeModel

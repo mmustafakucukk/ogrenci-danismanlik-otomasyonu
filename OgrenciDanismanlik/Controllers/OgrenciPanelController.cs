@@ -33,6 +33,29 @@ public class OgrenciPanelController(AppDbContext db, UserManager<Kullanici> kull
         });
     }
 
+    public async Task<IActionResult> Notlar()
+    {
+        var kullaniciId = kullaniciYoneticisi.GetUserId(User);
+        var ogrenci = await db.Ogrenciler
+            .Include(o => o.Dersler).ThenInclude(x => x.Ders)
+            .FirstOrDefaultAsync(o => o.KullaniciId == kullaniciId);
+        if (ogrenci is null)
+            return NotFound();
+
+        var yariyillar = ogrenci.Dersler
+            .GroupBy(x => x.Donem)
+            .OrderBy(g => GanoHesaplayici.DonemSiraAnahtari(g.Key))
+            .Select(g => new YariyilNotlari(g.Key, g.OrderBy(x => x.Ders?.DersKodu).ToList(), GanoHesaplayici.Hesapla(g)))
+            .ToList();
+
+        return View(new NotlarModel
+        {
+            Ogrenci = ogrenci,
+            Gano = GanoHesaplayici.Hesapla(ogrenci.Dersler),
+            Yariyillar = yariyillar,
+        });
+    }
+
     public async Task<IActionResult> BilgiDuzenle()
     {
         var ogrenci = await KendiKaydimAsync();

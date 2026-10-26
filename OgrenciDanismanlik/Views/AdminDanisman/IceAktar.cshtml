@@ -1,0 +1,62 @@
+@model DanismanAktarmaModel
+@{
+    ViewData["Title"] = "Danışmanları İçe Aktar";
+    var eklenecek = Model.Toplam - Model.ZatenKayitli;
+}
+
+<a asp-action="Index" class="geri-link"><i class="bi bi-arrow-left"></i> Danışmanlar</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Teknoloji Fakültesi öğretim üyeleri (Prof. Dr., Doç. Dr., Dr. Öğr. Üyesi) danışman olarak eklenir. Liste üniversitenin sitesinden alınmıştır.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="kart h-100">
+            <h2 class="h6 mb-3">Listedekiler</h2>
+            <ul class="list-unstyled mb-3">
+                @foreach (var (bolum, sayi) in Model.Bolumler)
+                {
+                    <li class="d-flex justify-content-between py-1 border-bottom"><span>@bolum</span><span class="fw-medium">@sayi</span></li>
+                }
+                <li class="d-flex justify-content-between py-1 fw-semibold"><span>Toplam</span><span>@Model.Toplam</span></li>
+            </ul>
+            <p class="small text-muted mb-0">
+                @Model.ZatenKayitli kişi zaten kayıtlı ve atlanacak; <strong>@eklenecek kişi eklenecek</strong>.
+            </p>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="kart h-100">
+            @if (eklenecek == 0)
+            {
+                <div class="bos-durum"><i class="bi bi-check2-circle"></i><p>Listedeki herkes zaten danışman olarak kayıtlı.</p></div>
+            }
+            else
+            {
+                <form asp-action="IceAktar" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+                    <div class="mb-3">
+                        <label asp-for="BaslangicSifresi" class="form-label"></label>
+                        <input asp-for="BaslangicSifresi" class="form-control" autocomplete="new-password" />
+                        <div class="form-text">Eklenen tüm danışmanlar giriş için bu şifreyi kullanır. En az 6 karakter, en az bir küçük harf ve bir rakam.</div>
+                        <span asp-validation-for="BaslangicSifresi" class="text-danger small"></span>
+                    </div>
+                    <div class="alert alert-warning small">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Ortak şifreyi bilen herkes bu hesaplara girebilir. Şifreyi yalnızca danışmanlarla paylaşın ve ilk girişte
+                        sağ üstteki <strong>Şifre değiştir</strong> menüsünden kendi şifrelerini belirlemelerini isteyin.
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-cloud-download"></i> @eklenecek danışmanı ekle</button>
+                    <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

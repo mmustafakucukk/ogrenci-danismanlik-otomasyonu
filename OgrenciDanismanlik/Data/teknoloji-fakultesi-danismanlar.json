@@ -1,0 +1,464 @@
+[
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Fatih Başçiftçi",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "basciftci@selcuk.edu.tr",
+        "Telefon":  "223 3353-223 3384"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Selahattin Alan",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "salan@selcuk.edu.tr",
+        "Telefon":  "223 3336"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Züleyha Yılmaz Acar",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "zuleyhayilmaz@selcuk.edu.tr",
+        "Telefon":  "223 3332"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Humar Kahramanlı Örnek",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "hkahramanli@selcuk.edu.tr",
+        "Telefon":  "223 3330"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Adem Alpaslan Altun",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "altun@selcuk.edu.tr",
+        "Telefon":  "223 3355"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Şakir Taşdemir",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "stasdemir@selcuk.edu.tr",
+        "Telefon":  "33323"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Nurettin Doğan",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "nurettin.dogan@selcuk.edu.tr",
+        "Telefon":  "0 (332) 2233321"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "İlker Ali Özkan",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "ilkerozkan@selcuk.edu.tr",
+        "Telefon":  "(332) 223 3392"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Tahir Sağ",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "tahirsag@selcuk.edu.tr",
+        "Telefon":  "33343"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Adem Gölcük",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "adem.golcuk@selcuk.edu.tr",
+        "Telefon":  "223 3409"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Murat Köklü",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "mkoklu@selcuk.edu.tr",
+        "Telefon":  "223 3345"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Ahmet Cevahir Çınar",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "accinar@selcuk.edu.tr",
+        "Telefon":  "33371"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Gül Nihal Güğül",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "gul.gugul@selcuk.edu.tr",
+        "Telefon":  "223 3429"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Onur İnan",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "oinan@selcuk.edu.tr",
+        "Telefon":  "223 3416"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "İlkay Çınar",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "ilkay.cinar@selcuk.edu.tr",
+        "Telefon":  null
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Sema Servi",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "semaservi@selcuk.edu.tr",
+        "Telefon":  "223 3324"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Ali Çetinkaya",
+        "Bolum":  "Bilgisayar Mühendisliği",
+        "Eposta":  "ali.cetinkaya@selcuk.edu.tr",
+        "Telefon":  null
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "İsmail Sarıtaş",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "isaritas@selcuk.edu.tr",
+        "Telefon":  "0 (332) 223 33 54"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Mehmet Çunkaş",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "mcunkas@selcuk.edu.tr",
+        "Telefon":  "223 3359"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Hayri Arabacı",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "hayriarabaci@selcuk.edu.tr",
+        "Telefon":  "223 3361"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Hasan Erdinç Koçer",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "ekocer@selcuk.edu.tr",
+        "Telefon":  "223 3357"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Muhammet Serdar Başçıl",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "serdar.bascil@selcuk.edu.tr",
+        "Telefon":  "223 3412"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Hulusi Karaca",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "hkaraca@selcuk.edu.tr",
+        "Telefon":  "223 3379"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Kemal Tütüncü",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "ktutuncu@selcuk.edu.tr",
+        "Telefon":  "223 3335"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Mehmet Akif Şahman",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "asahman@selcuk.edu.tr",
+        "Telefon":  "(332) 223-3334"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Güzin Özmen",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "gozmen@selcuk.edu.tr",
+        "Telefon":  "223 3406"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Hakan Terzioğlu",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "hterzioglu@selcuk.edu.tr",
+        "Telefon":  "223 3351"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Kürşad Uçar",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "kucar@selcuk.edu.tr",
+        "Telefon":  "223 3443"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Yunus Emre Acar",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "yacar@selcuk.edu.tr",
+        "Telefon":  "223 3346"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Uğur Taşkıran",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "utaskiran@selcuk.edu.tr",
+        "Telefon":  "223 3377"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Hasan Hüseyin Çevik",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "hasanhcevik@selcuk.edu.tr",
+        "Telefon":  "223 3439"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Fehmi Sevilmiş",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "fehmisevilmis@selcuk.edu.tr",
+        "Telefon":  "223 3349"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Özcan Çataltaş",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "ozcancataltas@selcuk.edu.tr",
+        "Telefon":  "223 33 46"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Esra Kaya Erdoğan",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "esrakaya@selcuk.edu.tr",
+        "Telefon":  "223 3352"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Osman Özer",
+        "Bolum":  "Elektrik-Elektronik Mühendisliği",
+        "Eposta":  "osman.ozer@selcuk.edu.tr",
+        "Telefon":  "223 3435"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Süleyman Neşeli",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "sneseli@selcuk.edu.tr",
+        "Telefon":  "0332 223 3344"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Refik Polat",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "refik.polat@selcuk.edu.tr",
+        "Telefon":  null
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Mustafa Acaroğlu",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "mustafaacaroglu@selcuk.edu.tr",
+        "Telefon":  "0332 223 3337"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Murat Ciniviz",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "mciniviz@selcuk.edu.tr",
+        "Telefon":  "0332 223 3340"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Hasan Aydoğan",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "haydogan@selcuk.edu.tr",
+        "Telefon":  "0332 223 3339"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Recai Kuş",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "rekus@selcuk.edu.tr",
+        "Telefon":  "0332 223 33438"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Hayrettin Düzcükoğlu",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "hayduzcukoglu@selcuk.edu.tr",
+        "Telefon":  "0332 223 3322"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Abdullah Engin Özçelik",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "eozcelik@selcuk.edu.tr",
+        "Telefon":  "0332 223 33427"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Şerafettin Ekinci",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "sekinci@selcuk.edu.tr",
+        "Telefon":  "0332 223 3320"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Ahmet Ali Sertkaya",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "asertkaya@selcuk.edu.tr",
+        "Telefon":  "0332 223 3348"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Adnan Berber",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "aberber@selcuk.edu.tr",
+        "Telefon":  "0332 223 3338"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Mustafa Kuntoğlu",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "mkuntoglu@selcuk.edu.tr",
+        "Telefon":  "0332 223 3386"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Havva Demirpolat",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "hdemirpolat@selcuk.edu.tr",
+        "Telefon":  "0332 223 3383"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Eyüb Canlı",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "ecanli@selcuk.edu.tr",
+        "Telefon":  "0332 223 3408"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Halil Erdi Gülcan",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "halil.gulcan@selcuk.edu.tr",
+        "Telefon":  "0332 223 3381"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Bahar Sayın Kul",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "bsayin@selcuk.edu.tr",
+        "Telefon":  "0332 223 3385"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Osman Acar",
+        "Bolum":  "Makine Mühendisliği",
+        "Eposta":  "osmanacar@selcuk.edu.tr",
+        "Telefon":  "223 3437"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Ali Yaşar",
+        "Bolum":  "Mekatronik Mühendisliği",
+        "Eposta":  "aliyasar@selcuk.edu.tr",
+        "Telefon":  "0332 223 3421"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Yavuz Selim Taşpınar",
+        "Bolum":  "Mekatronik Mühendisliği",
+        "Eposta":  "ytaspinar@selcuk.edu.tr",
+        "Telefon":  null
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Hüseyin Doğan",
+        "Bolum":  "Mekatronik Mühendisliği",
+        "Eposta":  "huseyindogan@selcuk.edu.tr",
+        "Telefon":  "223 3420"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Ziya Özçelik",
+        "Bolum":  "Mekatronik Mühendisliği",
+        "Eposta":  "zozcelik@selcuk.edu.tr",
+        "Telefon":  "223 3419"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Okan Uyar",
+        "Bolum":  "Mekatronik Mühendisliği",
+        "Eposta":  "okanuyar@selcuk.edu.tr",
+        "Telefon":  "223 3447"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "İbrahim Demirci",
+        "Bolum":  "Mekatronik Mühendisliği",
+        "Eposta":  "ibrahim.demirci@selcuk.edu.tr",
+        "Telefon":  "223 3434"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Mustafa Acarer",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "macarer@selcuk.edu.tr",
+        "Telefon":  "223 3418-2233423"
+    },
+    {
+        "Unvan":  "Prof. Dr.",
+        "AdSoyad":  "Nurcan Akduran",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "nurcan.akduran@selcuk.edu.tr",
+        "Telefon":  "223 3411"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Harun Sepetçioğlu",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "harunsepet@selcuk.edu.tr",
+        "Telefon":  "223 3402"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Emin Salur",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "esalur@selcuk.edu.tr",
+        "Telefon":  "223 3405"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Mehmet Turan Demirci",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "turandemirci@selcuk.edu.tr",
+        "Telefon":  "223 3413"
+    },
+    {
+        "Unvan":  "Doç. Dr.",
+        "AdSoyad":  "Gökhan Arıcı",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "arici@selcuk.edu.tr",
+        "Telefon":  "223 3403"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "İbrahim Uyanık",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "iuyanik@selcuk.edu.tr",
+        "Telefon":  "223 3414"
+    },
+    {
+        "Unvan":  "Dr. Öğr. Üyesi",
+        "AdSoyad":  "Halit Sübütay",
+        "Bolum":  "Metalurji ve Malzeme Mühendisliği",
+        "Eposta":  "halit.subutay@selcuk.edu.tr",
+        "Telefon":  "223 3405"
+    }
+]

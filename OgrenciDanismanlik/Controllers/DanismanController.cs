@@ -147,6 +147,67 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
         return RedirectToAction(nameof(Detay), null, new { id = kayit.OgrenciId }, "dersler");
     }
 
+    // Bir ders kaydının sınav puanları ve harf notu.
+    public async Task<IActionResult> NotDuzenle(int kayitId)
+    {
+        var kayit = await DersKaydiBulAsync(kayitId);
+        if (kayit is null)
+            return NotFound();
+
+        var model = new NotFormModel
+        {
+            KayitId = kayit.Id,
+            AraSinav1 = kayit.AraSinav1,
+            AraSinav2 = kayit.AraSinav2,
+            GenelSinav = kayit.GenelSinav,
+            Butunleme = kayit.Butunleme,
+            TekDers = kayit.TekDers,
+            Muaf = kayit.Muaf,
+            HarfNotu = kayit.HarfNotu,
+        };
+        await NotFormBilgileriAsync(model, kayit);
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> NotDuzenle(NotFormModel model)
+    {
+        var kayit = await DersKaydiBulAsync(model.KayitId);
+        if (kayit is null)
+            return NotFound();
+
+        model.HarfNotu = string.IsNullOrWhiteSpace(model.HarfNotu) ? null : model.HarfNotu;
+        if (!GanoHesaplayici.GecerliMi(model.HarfNotu))
+            ModelState.AddModelError(nameof(model.HarfNotu), "Geçersiz harf notu.");
+        if (!ModelState.IsValid)
+        {
+            await NotFormBilgileriAsync(model, kayit);
+            return View(model);
+        }
+
+        kayit.AraSinav1 = model.AraSinav1;
+        kayit.AraSinav2 = model.AraSinav2;
+        kayit.GenelSinav = model.GenelSinav;
+        kayit.Butunleme = model.Butunleme;
+        kayit.TekDers = model.TekDers;
+        kayit.Muaf = model.Muaf;
+        kayit.HarfNotu = model.HarfNotu;
+        await db.SaveChangesAsync();
+
+        TempData["Mesaj"] = "Notlar kaydedildi.";
+        return RedirectToAction(nameof(Detay), null, new { id = kayit.OgrenciId }, "dersler");
+    }
+
+    private async Task NotFormBilgileriAsync(NotFormModel model, OgrenciDers kayit)
+    {
+        await db.Entry(kayit).Reference(x => x.Ders).LoadAsync();
+        await db.Entry(kayit).Reference(x => x.Ogrenci).LoadAsync();
+        model.OgrenciId = kayit.OgrenciId;
+        model.OgrenciAdi = kayit.Ogrenci?.AdSoyad ?? "";
+        model.DersBilgisi = $"{kayit.Ders?.DersKodu} - {kayit.Ders?.DersAdi} ({kayit.Ders?.Kredi} AKTS)";
+        model.Donem = kayit.Donem;
+    }
+
     [HttpPost]
     public async Task<IActionResult> DersKaydiSil(int kayitId)
     {

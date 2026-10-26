@@ -1,0 +1,90 @@
+@using System.Globalization
+@model NotlarModel
+@{
+    ViewData["Title"] = "Notlar";
+    var turkce = CultureInfo.GetCultureInfo("tr-TR");
+    var toplamKredi = Model.Ogrenci.Dersler.Where(x => x.HarfNotu is not null).Sum(x => x.Ders?.Kredi ?? 0);
+    string Puan(int? p) => p?.ToString() ?? "";
+    string YariyilAdi(string donem) => donem.ToUpper(turkce) + " YARIYILI";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Notlar</h1>
+        <p>@Model.Ogrenci.OgrenciNo · @Model.Ogrenci.AdSoyad · @Model.Ogrenci.Bolum</p>
+    </div>
+    <div class="gano-kutu">
+        <div class="etiket">GANO</div>
+        <div class="deger @Gorunum.GanoSinifi(Model.Gano)">@Gorunum.GanoMetni(Model.Gano)</div>
+        <div class="small text-muted">@toplamKredi AKTS</div>
+    </div>
+</div>
+
+@if (Model.Yariyillar.Count == 0)
+{
+    <div class="kart">
+        <div class="bos-durum"><i class="bi bi-journal"></i><p>Henüz ders kaydınız yok.</p></div>
+    </div>
+}
+
+@foreach (var y in Model.Yariyillar)
+{
+    <section class="kart kart-tablo yariyil mb-4" aria-label="@YariyilAdi(y.Donem)">
+        <h2 class="yariyil-baslik">@YariyilAdi(y.Donem)</h2>
+        <div class="table-responsive">
+            <table class="table not-tablosu">
+                <thead>
+                    <tr>
+                        <th>Ders Kodu</th>
+                        <th>Yıl</th>
+                        <th class="text-start">Ders Adı</th>
+                        <th>Kredi</th>
+                        <th>Katsayı</th>
+                        <th>Muaf</th>
+                        <th>Ara Sınav1</th>
+                        <th>Ara Sınav2</th>
+                        <th>Genel Sınav</th>
+                        <th>Bütünleme</th>
+                        <th>Tek Ders</th>
+                        <th>Harf</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var k in y.Dersler)
+                    {
+                        <tr>
+                            <td>@k.Ders?.DersKodu</td>
+                            <td>@GanoHesaplayici.Yil(k.Donem)</td>
+                            <td class="text-start">@k.Ders?.DersAdi.ToUpper(turkce)</td>
+                            <td>@k.Ders?.Kredi</td>
+                            <td>@GanoHesaplayici.Katsayi(k.HarfNotu)?.ToString("0.##", turkce)</td>
+                            <td>@if (k.Muaf) { <i class="bi bi-check-lg" aria-label="Muaf"></i> }</td>
+                            <td>@Puan(k.AraSinav1)</td>
+                            <td>@Puan(k.AraSinav2)</td>
+                            <td>@Puan(k.GenelSinav)</td>
+                            <td>@Puan(k.Butunleme)</td>
+                            <td>@Puan(k.TekDers)</td>
+                            <td>
+                                @if (k.HarfNotu is null && k.Muaf)
+                                {
+                                    <span class="badge rounded-pill text-bg-light border fw-normal">Muaf</span>
+                                }
+                                else if (k.HarfNotu is null)
+                                {
+                                    <span class="badge rounded-pill text-bg-light border fw-normal">Devam ediyor</span>
+                                }
+                                else
+                                {
+                                    @Gorunum.NotRozeti(k.HarfNotu)
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="yariyil-ozet">
+            @YariyilAdi(y.Donem): <strong>@(y.Ortalama?.ToString("0.00", turkce) ?? "—")</strong>
+        </div>
+    </section>
+}

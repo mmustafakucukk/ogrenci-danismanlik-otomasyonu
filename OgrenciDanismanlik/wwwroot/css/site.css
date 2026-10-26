@@ -1060,3 +1060,37 @@ a.yer-cip:hover {
   position: relative;
   height: 260px;
 }
+
+/* ===== Not ekranı (öğrenci) ===== */
+.yariyil-baslik {
+  margin: 0;
+  padding: .7rem 1rem;
+  background: var(--renk-ana);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+.not-tablosu > :not(caption) > * > * {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.not-tablosu td.text-start,
+.not-tablosu th.text-start {
+  text-align: left;
+  white-space: normal;
+  min-width: 14rem;
+}
+
+.not-tablosu > tbody > tr:nth-child(even) > td {
+  background: #f9fafb;
+}
+
+.yariyil-ozet {
+  padding: .7rem 1rem;
+  border-top: 1px solid var(--renk-cizgi);
+  color: var(--renk-yazi);
+}

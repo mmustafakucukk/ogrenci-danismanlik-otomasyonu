@@ -152,7 +152,7 @@
                 <div class="table-responsive">
                     <table class="table table-hover">
                         <thead>
-                            <tr><th>Dönem</th><th>Kod</th><th>Ders</th><th class="text-end">AKTS</th><th>Not</th>@if (Model.DersDuzenlenebilir) { <th></th> }</tr>
+                            <tr><th>Dönem</th><th>Kod</th><th>Ders</th><th class="text-end">AKTS</th><th class="d-none d-md-table-cell">Sınavlar</th><th>Not</th>@if (Model.DersDuzenlenebilir) { <th></th> }</tr>
                         </thead>
                         <tbody>
                             @foreach (var k in dersler)
@@ -162,6 +162,17 @@
                                     <td class="fw-medium">@k.Ders?.DersKodu</td>
                                     <td>@k.Ders?.DersAdi</td>
                                     <td class="text-end">@k.Ders?.Kredi</td>
+                                    <td class="d-none d-md-table-cell small text-muted text-nowrap">
+                                        @{
+                                            var sinavlar = new List<string>();
+                                            if (k.Muaf) { sinavlar.Add("Muaf"); }
+                                            if (k.AraSinav1 is not null) { sinavlar.Add($"Ara {k.AraSinav1}{(k.AraSinav2 is null ? "" : $"/{k.AraSinav2}")}"); }
+                                            if (k.GenelSinav is not null) { sinavlar.Add($"Final {k.GenelSinav}"); }
+                                            if (k.Butunleme is not null) { sinavlar.Add($"Büt {k.Butunleme}"); }
+                                            if (k.TekDers is not null) { sinavlar.Add($"Tek {k.TekDers}"); }
+                                        }
+                                        @(sinavlar.Count == 0 ? "—" : string.Join(" · ", sinavlar))
+                                    </td>
                                     <td>
                                         @if (Model.DersDuzenlenebilir)
                                         {
@@ -185,8 +196,9 @@
                                     </td>
                                     @if (Model.DersDuzenlenebilir)
                                     {
-                                        <td class="text-end">
-                                            <form asp-controller="Danisman" asp-action="DersKaydiSil" method="post" data-onay="@k.Ders?.DersKodu (@k.Donem) kaydı silinsin mi?">
+                                        <td class="text-end text-nowrap">
+                                            <a asp-controller="Danisman" asp-action="NotDuzenle" asp-route-kayitId="@k.Id" class="btn btn-sm btn-outline-secondary" title="Sınav notlarını düzenle" aria-label="Sınav notlarını düzenle"><i class="bi bi-pencil"></i></a>
+                                            <form asp-controller="Danisman" asp-action="DersKaydiSil" class="d-inline" method="post" data-onay="@k.Ders?.DersKodu (@k.Donem) kaydı silinsin mi?">
                                                 <input type="hidden" name="kayitId" value="@k.Id" />
                                                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Kaydı sil" aria-label="Kaydı sil"><i class="bi bi-trash"></i></button>
                                             </form>

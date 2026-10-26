@@ -541,6 +541,15 @@ namespace OgrenciDanismanlik.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AraSinav1")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("AraSinav2")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Butunleme")
+                        .HasColumnType("int");
+
                     b.Property<int>("DersId")
                         .HasColumnType("int");
 
@@ -549,11 +558,20 @@ namespace OgrenciDanismanlik.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<int?>("GenelSinav")
+                        .HasColumnType("int");
+
                     b.Property<string>("HarfNotu")
                         .HasMaxLength(2)
                         .HasColumnType("nvarchar(2)");
 
+                    b.Property<bool>("Muaf")
+                        .HasColumnType("bit");
+
                     b.Property<int>("OgrenciId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TekDers")
                         .HasColumnType("int");
 
                     b.HasKey("Id");

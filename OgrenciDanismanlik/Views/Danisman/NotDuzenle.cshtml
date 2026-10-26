@@ -1,0 +1,57 @@
+@model NotFormModel
+@{
+    ViewData["Title"] = "Notları Düzenle";
+}
+
+<a asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="dersler" class="geri-link"><i class="bi bi-arrow-left"></i> @Model.OgrenciAdi</a>
+<div class="sayfa-basligi">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>@Model.DersBilgisi · @Model.Donem</p>
+    </div>
+</div>
+
+<div class="kart">
+    <form asp-action="NotDuzenle" method="post">
+        <input type="hidden" asp-for="KayitId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+        <div class="row g-3">
+            @foreach (var alan in new[] { nameof(NotFormModel.AraSinav1), nameof(NotFormModel.AraSinav2), nameof(NotFormModel.GenelSinav), nameof(NotFormModel.Butunleme), nameof(NotFormModel.TekDers) })
+            {
+                <div class="col-6 col-md-4 col-lg">
+                    @Html.Label(alan, null, new { @class = "form-label" })
+                    @Html.TextBox(alan, null, new { @class = "form-control", type = "number", min = 0, max = 100, inputmode = "numeric" })
+                    @Html.ValidationMessage(alan, null, new { @class = "text-danger small" })
+                </div>
+            }
+        </div>
+        <div class="row g-3 mt-1 align-items-end">
+            <div class="col-md-4">
+                <label asp-for="HarfNotu" class="form-label"></label>
+                <select asp-for="HarfNotu" class="form-select">
+                    <option value="">Devam ediyor</option>
+                    @foreach (var h in GanoHesaplayici.Harfler)
+                    {
+                        <option value="@h">@h</option>
+                    }
+                </select>
+                <span asp-validation-for="HarfNotu" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <div class="form-check mb-2">
+                    <input asp-for="Muaf" class="form-check-input" />
+                    <label asp-for="Muaf" class="form-check-label">Muaf (dersten muaf tutuldu)</label>
+                </div>
+            </div>
+        </div>
+        <p class="small text-muted mt-3 mb-0">Puanlar 0-100 arasındadır; boş bırakılan sınav öğrencinin not ekranında boş görünür. Harf notu puanlardan otomatik hesaplanmaz.</p>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
+            <a asp-action="Detay" asp-route-id="@Model.OgrenciId" asp-fragment="dersler" class="btn btn-link">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
