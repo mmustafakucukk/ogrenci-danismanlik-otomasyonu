@@ -186,23 +186,44 @@ function Yukle {
     [IO.File]::WriteAllText($bakim, '<!doctype html><meta charset="utf-8"><p>Site güncelleniyor, birkaç dakika sonra tekrar deneyin.</p>')
     CurlYukle @(, @($bakim, "$taban/app_offline.htm"))
 
-    try {
-        $dosyalar = @(Get-ChildItem $yayin -Recurse -File | Where-Object { $_.FullName -notmatch '\\keys\\' })
-        # 25'erli gruplar: her grup tek bağlantıda gider, ilerleme de görünür.
-        for ($i = 0; $i -lt $dosyalar.Count; $i += 25) {
-            $grup = $dosyalar[$i..([Math]::Min($i + 24, $dosyalar.Count - 1))]
-            Write-Progress -Activity 'Dosyalar yükleniyor' -Status "$i / $($dosyalar.Count)" -PercentComplete ($i * 100 / $dosyalar.Count)
-            $ciftler = @($grup | ForEach-Object {
-                , @($_.FullName, (UzakAdres $taban ($_.FullName.Substring($yayin.Length + 1) -replace '\\', '/')))
-            })
-            try { CurlYukle $ciftler }
-            catch { throw "Yükleme $i. dosya civarında durdu: $_" }
+    $dosyalar = @(Get-ChildItem $yayin -Recurse -File | Where-Object { $_.FullName -notmatch '\\keys\\' })
+    # 25'erli gruplar: her grup tek bağlantıda gider, ilerleme de görünür.
+    for ($i = 0; $i -lt $dosyalar.Count; $i += 25) {
+        $grup = $dosyalar[$i..([Math]::Min($i + 24, $dosyalar.Count - 1))]
+        Write-Progress -Activity 'Dosyalar yükleniyor' -Status "$i / $($dosyalar.Count)" -PercentComplete ($i * 100 / $dosyalar.Count)
+        $ciftler = @($grup | ForEach-Object {
+            , @($_.FullName, (UzakAdres $taban ($_.FullName.Substring($yayin.Length + 1) -replace '\\', '/')))
+        })
+        try { TekrarlaYukle $ciftler }
+        catch {
+            # Grup hâlâ olmuyorsa dosyaları tek tek dene.
+            Write-Host "Grup yüklenemedi ($i. dosya civarı), dosyalar tek tek deneniyor: $_" -ForegroundColor Yellow
+            foreach ($c in $ciftler) {
+                try { TekrarlaYukle @(, $c) }
+                catch {
+                    Write-Host "`nYükleme yarıda kaldı: $($c[1])`n$_" -ForegroundColor Red
+                    Write-Host 'Site, yarım sürüm açılmasın diye bakım modunda bırakıldı. Betiği aynı komutla tekrar çalıştırın.' -ForegroundColor Yellow
+                    throw 'Yükleme tamamlanmadı.'
+                }
+            }
         }
-        Write-Progress -Activity 'Dosyalar yükleniyor' -Completed
-        Write-Host "$($dosyalar.Count) dosya yüklendi." -ForegroundColor Green
     }
-    finally {
-        FtpSil "$taban/app_offline.htm"
+    Write-Progress -Activity 'Dosyalar yükleniyor' -Completed
+    Write-Host "$($dosyalar.Count) dosya yüklendi." -ForegroundColor Green
+
+    # Bakım sayfası yalnızca yükleme tamamen bittiyse kaldırılır.
+    FtpSil "$taban/app_offline.htm"
+}
+
+# Windows'un TLS katmanı (Schannel) uzun FTPS aktarımlarında bağlantıyı ara sıra kesiyor
+# (ör. SEC_E_CONTEXT_EXPIRED); bu yüzden her yükleme birkaç kez denenir.
+function TekrarlaYukle($ciftler, [int]$deneme = 3) {
+    for ($n = 1; ; $n++) {
+        try { CurlYukle $ciftler; return }
+        catch {
+            if ($n -ge $deneme) { throw }
+            Start-Sleep -Seconds (2 * $n)
+        }
     }
 }
 
