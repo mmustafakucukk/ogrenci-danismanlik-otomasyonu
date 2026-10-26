@@ -1,0 +1,41 @@
+@using System.Text.Json
+@model IEnumerable<OgrenciDers>
+@{
+    var donemler = GanoHesaplayici.DonemOrtalamalari(Model);
+}
+
+@* Tek dönemde eğilim olmadığı için grafik en az iki notlu dönemde gösterilir. *@
+@if (donemler.Count >= 2)
+{
+    <div class="kart mb-4">
+        <div class="kart-baslik"><h2>Dönemlere göre ortalama</h2></div>
+        <div class="grafik"><canvas id="donemGrafigi" aria-label="Dönemlere göre ortalama grafiği" role="img"></canvas></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script>
+        window.addEventListener('load', async function () {
+            var tuval = document.getElementById('donemGrafigi');
+            if (!tuval || !window.Chart) return;
+            await document.fonts.ready;
+            Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+            Chart.defaults.color = '#6b7280';
+            new Chart(tuval, {
+                type: 'line',
+                data: {
+                    labels: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Donem))),
+                    datasets: [
+                        { label: 'Dönem ortalaması', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.DonemOrt))), borderColor: '#fcc917', backgroundColor: '#fcc917', borderDash: [5, 4], tension: .3, pointRadius: 4 },
+                        { label: 'GANO', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Gano))), borderColor: '#1c458b', backgroundColor: '#1c458b', tension: .3, pointRadius: 5, borderWidth: 3 }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } },
+                    scales: { y: { min: 0, max: 4, ticks: { stepSize: 1 }, grid: { color: '#f3f4f6' } }, x: { offset: true, grid: { display: false } } }
+                }
+            });
+        });
+    </script>
+}

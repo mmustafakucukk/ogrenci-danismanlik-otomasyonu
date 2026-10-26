@@ -6,8 +6,9 @@
     var controller = ViewContext.RouteData.Values["controller"] as string;
     var action = ViewContext.RouteData.Values["action"] as string;
     string Aktif(params string[] controllerlar) => controllerlar.Contains(controller) ? " aktif" : "";
-    // Aynı controller'daki iki menü bağlantısı için (Bilgilerim / Notlar).
-    bool notlarSayfasi = controller == "OgrenciPanel" && action == "Notlar";
+    // Öğrenci menüsündeki bağlantılar aynı controller'da; aktiflik eyleme göre (Bilgilerim: Index ve BilgiDuzenle).
+    string OgrenciAktif(string eylem) =>
+        controller == "OgrenciPanel" && (action == eylem || (eylem == "Index" && action is not ("Notlar" or "Gorusmeler"))) ? " aktif" : "";
 }
 <!DOCTYPE html>
 <html lang="tr">
@@ -57,8 +58,9 @@
                     @if (User.IsInRole(Roller.Ogrenci))
                     {
                         <div class="kenar-baslik">Öğrenci</div>
-                        <a class="kenar-link@(notlarSayfasi ? "" : Aktif("OgrenciPanel"))" asp-controller="OgrenciPanel" asp-action="Index"><i class="bi bi-person-vcard"></i> Bilgilerim</a>
-                        <a class="kenar-link@(notlarSayfasi ? " aktif" : "")" asp-controller="OgrenciPanel" asp-action="Notlar"><i class="bi bi-journal-text"></i> Notlar</a>
+                        <a class="kenar-link@(OgrenciAktif("Index"))" asp-controller="OgrenciPanel" asp-action="Index"><i class="bi bi-person-vcard"></i> Bilgilerim</a>
+                        <a class="kenar-link@(OgrenciAktif("Notlar"))" asp-controller="OgrenciPanel" asp-action="Notlar"><i class="bi bi-journal-text"></i> Notlar</a>
+                        <a class="kenar-link@(OgrenciAktif("Gorusmeler"))" asp-controller="OgrenciPanel" asp-action="Gorusmeler"><i class="bi bi-calendar-event"></i> Görüşmeler</a>
                     }
                 </nav>
 

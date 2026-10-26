@@ -153,6 +153,9 @@ public class OgrenciDetayModel
     public bool IletisimDuzenlenebilir { get; init; }
     public bool DersDuzenlenebilir { get; init; }
     public bool GorusmeDuzenlenebilir { get; init; }
+    // Öğrenci panelinde dersler ve görüşmeler ayrı sayfalarda (sol menü) gösterildiği için sekmeler gizlenir.
+    public bool DersSekmesi { get; init; } = true;
+    public bool GorusmeSekmesi { get; init; } = true;
     public SelectList? DersSecenekleri { get; init; }
 }
 

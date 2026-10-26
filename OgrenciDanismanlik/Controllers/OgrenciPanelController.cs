@@ -30,7 +30,21 @@ public class OgrenciPanelController(AppDbContext db, UserManager<Kullanici> kull
             Ogrenci = ogrenci,
             Gano = GanoHesaplayici.Hesapla(ogrenci.Dersler),
             IletisimDuzenlenebilir = true,
+            DersSekmesi = false,
+            GorusmeSekmesi = false,
         });
+    }
+
+    public async Task<IActionResult> Gorusmeler()
+    {
+        var kullaniciId = kullaniciYoneticisi.GetUserId(User);
+        var ogrenci = await db.Ogrenciler
+            .Include(o => o.Gorusmeler).ThenInclude(g => g.Danisman).ThenInclude(d => d!.Kullanici)
+            .FirstOrDefaultAsync(o => o.KullaniciId == kullaniciId);
+        if (ogrenci is null)
+            return NotFound();
+
+        return View(new OgrenciDetayModel { Ogrenci = ogrenci });
     }
 
     public async Task<IActionResult> Notlar()

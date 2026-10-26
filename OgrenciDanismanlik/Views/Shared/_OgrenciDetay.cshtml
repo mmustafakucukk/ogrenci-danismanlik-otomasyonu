@@ -1,13 +1,8 @@
-@using System.Text.Json
-@using Microsoft.AspNetCore.Mvc.ViewFeatures
 @model OgrenciDetayModel
 @{
     var o = Model.Ogrenci;
     var dersler = o.Dersler.OrderByDescending(x => x.Donem).ThenBy(x => x.Ders?.DersKodu).ToList();
     var gorusmeler = o.Gorusmeler.OrderByDescending(g => g.Tarih).ToList();
-    var donemler = GanoHesaplayici.DonemOrtalamalari(o.Dersler);
-    // Tek dönemde eğilim olmadığı için grafik en az iki notlu dönemde gösterilir.
-    var grafikVar = donemler.Count >= 2;
     var toplamKredi = dersler.Where(x => x.HarfNotu is not null).Sum(x => x.Ders?.Kredi ?? 0);
 }
 
@@ -30,17 +25,27 @@
     </div>
 </div>
 
-<ul class="nav sekmeler mb-4" role="tablist">
-    <li class="nav-item" role="presentation">
-        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bilgiler" type="button" role="tab"><i class="bi bi-person"></i> Bilgiler</button>
-    </li>
-    <li class="nav-item" role="presentation">
-        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dersler" type="button" role="tab"><i class="bi bi-journal-text"></i> Dersler ve Notlar <span class="sayac">@dersler.Count</span></button>
-    </li>
-    <li class="nav-item" role="presentation">
-        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#gorusmeler" type="button" role="tab"><i class="bi bi-chat-square-text"></i> Görüşmeler <span class="sayac">@gorusmeler.Count</span></button>
-    </li>
-</ul>
+@* Yalnızca Bilgiler kaldıysa (öğrenci paneli) sekme çubuğu gösterilmez. *@
+@if (Model.DersSekmesi || Model.GorusmeSekmesi)
+{
+    <ul class="nav sekmeler mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bilgiler" type="button" role="tab"><i class="bi bi-person"></i> Bilgiler</button>
+        </li>
+        @if (Model.DersSekmesi)
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dersler" type="button" role="tab"><i class="bi bi-journal-text"></i> Dersler ve Notlar <span class="sayac">@dersler.Count</span></button>
+            </li>
+        }
+        @if (Model.GorusmeSekmesi)
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#gorusmeler" type="button" role="tab"><i class="bi bi-chat-square-text"></i> Görüşmeler <span class="sayac">@gorusmeler.Count</span></button>
+            </li>
+        }
+    </ul>
+}
 
 <div class="tab-content">
     @* Bilgiler *@
@@ -95,207 +100,127 @@
     </div>
 
     @* Dersler ve notlar *@
-    <div class="tab-pane fade" id="dersler" role="tabpanel">
-        @if (grafikVar)
-        {
-            <div class="kart mb-4">
-                <div class="kart-baslik"><h2>Dönemlere göre ortalama</h2></div>
-                <div class="grafik"><canvas id="donemGrafigi" aria-label="Dönemlere göre ortalama grafiği" role="img"></canvas></div>
-            </div>
-        }
+    @if (Model.DersSekmesi)
+    {
+        <div class="tab-pane fade" id="dersler" role="tabpanel">
+            <partial name="_DonemGrafigi" model="o.Dersler" />
 
-        @if (Model.DersDuzenlenebilir)
-        {
-            <div class="kart mb-4">
-                <div class="kart-baslik"><h2>Ders ekle</h2></div>
-                @if (Model.DersSecenekleri is null || !Model.DersSecenekleri.Any())
+            @if (Model.DersDuzenlenebilir)
+            {
+                <div class="kart mb-4">
+                    <div class="kart-baslik"><h2>Ders ekle</h2></div>
+                    @if (Model.DersSecenekleri is null || !Model.DersSecenekleri.Any())
+                    {
+                        <div class="alert alert-info mb-0">Ders eklemek için önce admin'in ders listesine ders tanımlaması gerekiyor.</div>
+                    }
+                    else
+                    {
+                        <form asp-controller="Danisman" asp-action="DersEkle" method="post" class="row g-2 align-items-end">
+                            <input type="hidden" name="ogrenciId" value="@o.Id" />
+                            <div class="col-md-5">
+                                <label class="form-label" for="dersId">Ders</label>
+                                <select id="dersId" name="dersId" class="form-select" asp-items="Model.DersSecenekleri" required></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="donem">Dönem</label>
+                                <input id="donem" name="donem" class="form-control" value="@GanoHesaplayici.SimdikiDonem()" maxlength="30" required />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label" for="harfNotu">Not</label>
+                                <select id="harfNotu" name="harfNotu" class="form-select">
+                                    <option value="">Devam ediyor</option>
+                                    @foreach (var h in GanoHesaplayici.Harfler)
+                                    {
+                                        <option value="@h">@h</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> Ekle</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            }
+
+            <div class="kart kart-tablo">
+                @if (dersler.Count == 0)
                 {
-                    <div class="alert alert-info mb-0">Ders eklemek için önce admin'in ders listesine ders tanımlaması gerekiyor.</div>
+                    <div class="bos-durum"><i class="bi bi-journal"></i><p>Ders kaydı yok.</p></div>
                 }
                 else
                 {
-                    <form asp-controller="Danisman" asp-action="DersEkle" method="post" class="row g-2 align-items-end">
-                        <input type="hidden" name="ogrenciId" value="@o.Id" />
-                        <div class="col-md-5">
-                            <label class="form-label" for="dersId">Ders</label>
-                            <select id="dersId" name="dersId" class="form-select" asp-items="Model.DersSecenekleri" required></select>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label" for="donem">Dönem</label>
-                            <input id="donem" name="donem" class="form-control" value="@GanoHesaplayici.SimdikiDonem()" maxlength="30" required />
-                        </div>
-                        <div class="col-md-2">
-                            <label class="form-label" for="harfNotu">Not</label>
-                            <select id="harfNotu" name="harfNotu" class="form-select">
-                                <option value="">Devam ediyor</option>
-                                @foreach (var h in GanoHesaplayici.Harfler)
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr><th>Dönem</th><th>Kod</th><th>Ders</th><th class="text-end">AKTS</th><th class="d-none d-md-table-cell">Sınavlar</th><th>Not</th>@if (Model.DersDuzenlenebilir) { <th></th> }</tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var k in dersler)
                                 {
-                                    <option value="@h">@h</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> Ekle</button>
-                        </div>
-                    </form>
-                }
-            </div>
-        }
-
-        <div class="kart kart-tablo">
-            @if (dersler.Count == 0)
-            {
-                <div class="bos-durum"><i class="bi bi-journal"></i><p>Ders kaydı yok.</p></div>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead>
-                            <tr><th>Dönem</th><th>Kod</th><th>Ders</th><th class="text-end">AKTS</th><th class="d-none d-md-table-cell">Sınavlar</th><th>Not</th>@if (Model.DersDuzenlenebilir) { <th></th> }</tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var k in dersler)
-                            {
-                                <tr>
-                                    <td class="text-nowrap text-muted">@k.Donem</td>
-                                    <td class="fw-medium">@k.Ders?.DersKodu</td>
-                                    <td>@k.Ders?.DersAdi</td>
-                                    <td class="text-end">@k.Ders?.Kredi</td>
-                                    <td class="d-none d-md-table-cell small text-muted text-nowrap">
-                                        @{
-                                            var sinavlar = new List<string>();
-                                            if (k.Muaf) { sinavlar.Add("Muaf"); }
-                                            if (k.AraSinav1 is not null) { sinavlar.Add($"Ara {k.AraSinav1}{(k.AraSinav2 is null ? "" : $"/{k.AraSinav2}")}"); }
-                                            if (k.GenelSinav is not null) { sinavlar.Add($"Final {k.GenelSinav}"); }
-                                            if (k.Butunleme is not null) { sinavlar.Add($"Büt {k.Butunleme}"); }
-                                            if (k.TekDers is not null) { sinavlar.Add($"Tek {k.TekDers}"); }
-                                        }
-                                        @(sinavlar.Count == 0 ? "—" : string.Join(" · ", sinavlar))
-                                    </td>
-                                    <td>
+                                    <tr>
+                                        <td class="text-nowrap text-muted">@k.Donem</td>
+                                        <td class="fw-medium">@k.Ders?.DersKodu</td>
+                                        <td>@k.Ders?.DersAdi</td>
+                                        <td class="text-end">@k.Ders?.Kredi</td>
+                                        <td class="d-none d-md-table-cell small text-muted text-nowrap">
+                                            @{
+                                                var sinavlar = new List<string>();
+                                                if (k.Muaf) { sinavlar.Add("Muaf"); }
+                                                if (k.AraSinav1 is not null) { sinavlar.Add($"Ara {k.AraSinav1}{(k.AraSinav2 is null ? "" : $"/{k.AraSinav2}")}"); }
+                                                if (k.GenelSinav is not null) { sinavlar.Add($"Final {k.GenelSinav}"); }
+                                                if (k.Butunleme is not null) { sinavlar.Add($"Büt {k.Butunleme}"); }
+                                                if (k.TekDers is not null) { sinavlar.Add($"Tek {k.TekDers}"); }
+                                            }
+                                            @(sinavlar.Count == 0 ? "—" : string.Join(" · ", sinavlar))
+                                        </td>
+                                        <td>
+                                            @if (Model.DersDuzenlenebilir)
+                                            {
+                                                <form asp-controller="Danisman" asp-action="NotGuncelle" method="post" class="d-flex align-items-center gap-2">
+                                                    <input type="hidden" name="kayitId" value="@k.Id" />
+                                                    @Gorunum.NotRozeti(k.HarfNotu)
+                                                    <select name="harfNotu" class="form-select form-select-sm" style="width: 8.5rem" aria-label="Harf notu">
+                                                        <option value="" selected="@(k.HarfNotu is null)">Devam ediyor</option>
+                                                        @foreach (var h in GanoHesaplayici.Harfler)
+                                                        {
+                                                            <option value="@h" selected="@(k.HarfNotu == h)">@h</option>
+                                                        }
+                                                    </select>
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary" title="Notu kaydet" aria-label="Notu kaydet"><i class="bi bi-check-lg"></i></button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                @Gorunum.NotRozeti(k.HarfNotu)
+                                            }
+                                        </td>
                                         @if (Model.DersDuzenlenebilir)
                                         {
-                                            <form asp-controller="Danisman" asp-action="NotGuncelle" method="post" class="d-flex align-items-center gap-2">
-                                                <input type="hidden" name="kayitId" value="@k.Id" />
-                                                @Gorunum.NotRozeti(k.HarfNotu)
-                                                <select name="harfNotu" class="form-select form-select-sm" style="width: 8.5rem" aria-label="Harf notu">
-                                                    <option value="" selected="@(k.HarfNotu is null)">Devam ediyor</option>
-                                                    @foreach (var h in GanoHesaplayici.Harfler)
-                                                    {
-                                                        <option value="@h" selected="@(k.HarfNotu == h)">@h</option>
-                                                    }
-                                                </select>
-                                                <button type="submit" class="btn btn-sm btn-outline-primary" title="Notu kaydet" aria-label="Notu kaydet"><i class="bi bi-check-lg"></i></button>
-                                            </form>
+                                            <td class="text-end text-nowrap">
+                                                <a asp-controller="Danisman" asp-action="NotDuzenle" asp-route-kayitId="@k.Id" class="btn btn-sm btn-outline-secondary" title="Sınav notlarını düzenle" aria-label="Sınav notlarını düzenle"><i class="bi bi-pencil"></i></a>
+                                                <form asp-controller="Danisman" asp-action="DersKaydiSil" class="d-inline" method="post" data-onay="@k.Ders?.DersKodu (@k.Donem) kaydı silinsin mi?">
+                                                    <input type="hidden" name="kayitId" value="@k.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Kaydı sil" aria-label="Kaydı sil"><i class="bi bi-trash"></i></button>
+                                                </form>
+                                            </td>
                                         }
-                                        else
-                                        {
-                                            @Gorunum.NotRozeti(k.HarfNotu)
-                                        }
-                                    </td>
-                                    @if (Model.DersDuzenlenebilir)
-                                    {
-                                        <td class="text-end text-nowrap">
-                                            <a asp-controller="Danisman" asp-action="NotDuzenle" asp-route-kayitId="@k.Id" class="btn btn-sm btn-outline-secondary" title="Sınav notlarını düzenle" aria-label="Sınav notlarını düzenle"><i class="bi bi-pencil"></i></a>
-                                            <form asp-controller="Danisman" asp-action="DersKaydiSil" class="d-inline" method="post" data-onay="@k.Ders?.DersKodu (@k.Donem) kaydı silinsin mi?">
-                                                <input type="hidden" name="kayitId" value="@k.Id" />
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Kaydı sil" aria-label="Kaydı sil"><i class="bi bi-trash"></i></button>
-                                            </form>
-                                        </td>
-                                    }
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-                <p class="small text-muted px-3 py-2 mb-0 border-top">GANO, notu girilmiş derslerin AKTS ağırlıklı ortalamasıdır (AA=4,0 … FF=0,0).</p>
-            }
-        </div>
-    </div>
-
-    @* Görüşmeler *@
-    <div class="tab-pane fade" id="gorusmeler" role="tabpanel">
-        <div class="kart" data-gorusme-filtre>
-            <div class="kart-baslik flex-wrap">
-                <h2>Görüşmeler</h2>
-                @if (Model.GorusmeDuzenlenebilir)
-                {
-                    <a asp-controller="Gorusme" asp-action="Ekle" asp-route-ogrenciId="@o.Id" asp-route-donus="ogrenci" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Yeni görüşme</a>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small text-muted px-3 py-2 mb-0 border-top">GANO, notu girilmiş derslerin AKTS ağırlıklı ortalamasıdır (AA=4,0 … FF=0,0).</p>
                 }
             </div>
-            @if (gorusmeler.Count == 0)
-            {
-                <div class="bos-durum">
-                    <i class="bi bi-chat-square"></i>
-                    <p>@(Model.GorusmeDuzenlenebilir ? "Bu öğrenciyle henüz görüşme yok. \"Yeni görüşme\" ile ilk görüşmeyi planlayabilirsiniz." : "Görüşme kaydı yok.")</p>
-                </div>
-            }
-            else
-            {
-                var planlanan = gorusmeler.Where(g => g.Durum == GorusmeDurumu.Planlandi).OrderBy(g => g.Tarih).ToList();
-                var gecmis = gorusmeler.Where(g => g.Durum != GorusmeDurumu.Planlandi).OrderByDescending(g => g.Tarih).ToList();
-                var kartVerisi = new ViewDataDictionary(ViewData) { ["Duzenlenebilir"] = Model.GorusmeDuzenlenebilir };
-
-                <div class="filtre-cipleri" role="group" aria-label="Görüşmeleri filtrele">
-                    <button type="button" class="filtre-cip aktif" data-filtre="tumu">Tümü <span>@gorusmeler.Count</span></button>
-                    <button type="button" class="filtre-cip" data-filtre="planli">Planlı <span>@planlanan.Count</span></button>
-                    <button type="button" class="filtre-cip" data-filtre="tamamlandi">Tamamlanan <span>@gorusmeler.Count(g => g.Durum == GorusmeDurumu.Tamamlandi)</span></button>
-                    <button type="button" class="filtre-cip" data-filtre="iptal">İptal <span>@gorusmeler.Count(g => g.Durum == GorusmeDurumu.IptalEdildi)</span></button>
-                </div>
-
-                @if (planlanan.Count > 0)
-                {
-                    <section class="gorusme-bolum">
-                        <h3 class="bolum-baslik">Planlanan</h3>
-                        @foreach (var g in planlanan)
-                        {
-                            <partial name="_GorusmeKarti" model="g" view-data="kartVerisi" />
-                        }
-                    </section>
-                }
-                @if (gecmis.Count > 0)
-                {
-                    <section class="gorusme-bolum">
-                        <h3 class="bolum-baslik">Geçmiş</h3>
-                        @foreach (var g in gecmis)
-                        {
-                            <partial name="_GorusmeKarti" model="g" view-data="kartVerisi" />
-                        }
-                    </section>
-                }
-                <p class="filtre-bos text-muted small mb-0" hidden>Bu filtrede görüşme yok.</p>
-            }
         </div>
-    </div>
-</div>
+    }
 
-@if (grafikVar)
-{
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-    <script>
-        window.addEventListener('load', async function () {
-            var tuval = document.getElementById('donemGrafigi');
-            if (!tuval || !window.Chart) return;
-            await document.fonts.ready;
-            Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-            Chart.defaults.color = '#6b7280';
-            new Chart(tuval, {
-                type: 'line',
-                data: {
-                    labels: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Donem))),
-                    datasets: [
-                        { label: 'Dönem ortalaması', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.DonemOrt))), borderColor: '#fcc917', backgroundColor: '#fcc917', borderDash: [5, 4], tension: .3, pointRadius: 4 },
-                        { label: 'GANO', data: @Html.Raw(JsonSerializer.Serialize(donemler.Select(d => d.Gano))), borderColor: '#1c458b', backgroundColor: '#1c458b', tension: .3, pointRadius: 5, borderWidth: 3 }
-                    ]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } },
-                    scales: { y: { min: 0, max: 4, ticks: { stepSize: 1 }, grid: { color: '#f3f4f6' } }, x: { offset: true, grid: { display: false } } }
-                }
-            });
-        });
-    </script>
-}
+    @* Görüşmeler *@
+    @if (Model.GorusmeSekmesi)
+    {
+        <div class="tab-pane fade" id="gorusmeler" role="tabpanel">
+            <partial name="_GorusmeListesi" model="Model" />
+        </div>
+    }
+</div>

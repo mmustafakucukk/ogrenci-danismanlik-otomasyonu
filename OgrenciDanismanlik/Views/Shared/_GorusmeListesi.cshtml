@@ -1,0 +1,58 @@
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model OgrenciDetayModel
+@{
+    var o = Model.Ogrenci;
+    var gorusmeler = o.Gorusmeler.OrderByDescending(g => g.Tarih).ToList();
+}
+
+<div class="kart" data-gorusme-filtre>
+    <div class="kart-baslik flex-wrap">
+        <h2>Görüşmeler</h2>
+        @if (Model.GorusmeDuzenlenebilir)
+        {
+            <a asp-controller="Gorusme" asp-action="Ekle" asp-route-ogrenciId="@o.Id" asp-route-donus="ogrenci" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Yeni görüşme</a>
+        }
+    </div>
+    @if (gorusmeler.Count == 0)
+    {
+        <div class="bos-durum">
+            <i class="bi bi-chat-square"></i>
+            <p>@(Model.GorusmeDuzenlenebilir ? "Bu öğrenciyle henüz görüşme yok. \"Yeni görüşme\" ile ilk görüşmeyi planlayabilirsiniz." : "Görüşme kaydı yok.")</p>
+        </div>
+    }
+    else
+    {
+        var planlanan = gorusmeler.Where(g => g.Durum == GorusmeDurumu.Planlandi).OrderBy(g => g.Tarih).ToList();
+        var gecmis = gorusmeler.Where(g => g.Durum != GorusmeDurumu.Planlandi).OrderByDescending(g => g.Tarih).ToList();
+        var kartVerisi = new ViewDataDictionary(ViewData) { ["Duzenlenebilir"] = Model.GorusmeDuzenlenebilir };
+
+        <div class="filtre-cipleri" role="group" aria-label="Görüşmeleri filtrele">
+            <button type="button" class="filtre-cip aktif" data-filtre="tumu">Tümü <span>@gorusmeler.Count</span></button>
+            <button type="button" class="filtre-cip" data-filtre="planli">Planlı <span>@planlanan.Count</span></button>
+            <button type="button" class="filtre-cip" data-filtre="tamamlandi">Tamamlanan <span>@gorusmeler.Count(g => g.Durum == GorusmeDurumu.Tamamlandi)</span></button>
+            <button type="button" class="filtre-cip" data-filtre="iptal">İptal <span>@gorusmeler.Count(g => g.Durum == GorusmeDurumu.IptalEdildi)</span></button>
+        </div>
+
+        @if (planlanan.Count > 0)
+        {
+            <section class="gorusme-bolum">
+                <h3 class="bolum-baslik">Planlanan</h3>
+                @foreach (var g in planlanan)
+                {
+                    <partial name="_GorusmeKarti" model="g" view-data="kartVerisi" />
+                }
+            </section>
+        }
+        @if (gecmis.Count > 0)
+        {
+            <section class="gorusme-bolum">
+                <h3 class="bolum-baslik">Geçmiş</h3>
+                @foreach (var g in gecmis)
+                {
+                    <partial name="_GorusmeKarti" model="g" view-data="kartVerisi" />
+                }
+            </section>
+        }
+        <p class="filtre-bos text-muted small mb-0" hidden>Bu filtrede görüşme yok.</p>
+    }
+</div>
