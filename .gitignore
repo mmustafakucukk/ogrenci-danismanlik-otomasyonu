@@ -483,3 +483,9 @@ $RECYCLE.BIN/
 
 # Claude Code yerel ayarları (repoya girmez)
 .claude/
+
+# Yayın: sunucu bilgileri, oturum anahtarları ve yayın paketi (repoya girmez)
+appsettings.Production.json
+OgrenciDanismanlik/keys/
+yayin/
+yayin.zip
