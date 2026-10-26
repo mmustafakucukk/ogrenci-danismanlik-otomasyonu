@@ -11,7 +11,7 @@
 <div class="sayfa-basligi">
     <div>
         <h1>@ViewData["Title"]</h1>
-        <p>@(yeni ? "Öğrenci bu e-posta ve şifreyle giriş yapacak." : "Şifre alanını boş bırakırsanız mevcut şifre korunur.")</p>
+        <p>@(yeni ? "Öğrenci, öğrenci numarası ve bu şifreyle giriş yapacak." : "Şifre alanını boş bırakırsanız mevcut şifre korunur.")</p>
     </div>
 </div>
 
@@ -65,8 +65,8 @@
             </div>
             <div class="col-md-6">
                 <label asp-for="Eposta" class="form-label"></label>
-                <input asp-for="Eposta" class="form-control" autocomplete="off" />
-                <span asp-validation-for="Eposta" class="text-danger small"></span>
+                <input asp-for="Eposta" class="form-control" readonly tabindex="-1" />
+                <div class="form-text">Öğrenci numarasından otomatik oluşturulur.</div>
             </div>
             <div class="col-md-6">
                 <label asp-for="Sifre" class="form-label"></label>
@@ -86,4 +86,11 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // E-posta önizlemesi numarayla birlikte güncellenir (kayıtta sunucu yeniden üretir).
+        document.getElementById('OgrenciNo').addEventListener('input', function () {
+            const no = this.value.trim();
+            document.getElementById('Eposta').value = no ? no + '@Epostalar.OgrenciUzantisi' : '';
+        });
+    </script>
 }

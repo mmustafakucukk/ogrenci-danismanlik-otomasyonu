@@ -27,13 +27,18 @@ public class AccountController(SignInManager<Kullanici> girisYoneticisi, UserMan
         if (!ModelState.IsValid)
             return View(model);
 
-        var sonuc = await girisYoneticisi.PasswordSignInAsync(model.Eposta, model.Sifre, model.BeniHatirla, lockoutOnFailure: true);
+        // Öğrencinin giriş adı numarasıdır; e-postayla gelinirse hesabın giriş adını bul.
+        var kullaniciAdi = model.KullaniciAdi.Trim();
+        if (kullaniciAdi.Contains('@'))
+            kullaniciAdi = (await kullaniciYoneticisi.FindByEmailAsync(kullaniciAdi))?.UserName ?? kullaniciAdi;
+
+        var sonuc = await girisYoneticisi.PasswordSignInAsync(kullaniciAdi, model.Sifre, model.BeniHatirla, lockoutOnFailure: true);
         if (sonuc.Succeeded)
             return Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl) : RedirectToAction("Index", "Home");
 
         ModelState.AddModelError(string.Empty, sonuc.IsLockedOut
             ? "Çok fazla hatalı deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin."
-            : "E-posta veya şifre hatalı.");
+            : "Öğrenci no / e-posta veya şifre hatalı.");
         return View(model);
     }
 

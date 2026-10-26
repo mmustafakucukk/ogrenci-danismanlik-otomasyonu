@@ -30,7 +30,7 @@ public class AdminDanismanController(AppDbContext db, HesapServisi hesaplar) : C
         if (!ModelState.IsValid)
             return View("Form", model);
 
-        var (sonuc, kullanici) = await hesaplar.OlusturAsync(model.AdSoyad, model.Eposta, model.Sifre!, Roller.Danisman);
+        var (sonuc, kullanici) = await hesaplar.OlusturAsync(model.AdSoyad, model.Eposta, model.Eposta, model.Sifre!, Roller.Danisman);
         if (!sonuc.Succeeded)
         {
             ModelState.IdentityHatalariniEkle(sonuc);
@@ -76,7 +76,7 @@ public class AdminDanismanController(AppDbContext db, HesapServisi hesaplar) : C
         if (!ModelState.IsValid)
             return View("Form", model);
 
-        var sonuc = await hesaplar.GuncelleAsync(danisman.Kullanici!, model.AdSoyad, model.Eposta, model.Sifre);
+        var sonuc = await hesaplar.GuncelleAsync(danisman.Kullanici!, model.AdSoyad, model.Eposta, model.Eposta, model.Sifre);
         if (!sonuc.Succeeded)
         {
             ModelState.IdentityHatalariniEkle(sonuc);

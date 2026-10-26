@@ -69,7 +69,6 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
             Bolum = ogrenci.Bolum,
             Sinif = ogrenci.Sinif,
             Telefon = ogrenci.Telefon,
-            Eposta = ogrenci.Eposta,
         });
     }
 
@@ -82,9 +81,7 @@ public class DanismanController(AppDbContext db, UserManager<Kullanici> kullanic
             return NotFound();
 
         model.OgrenciNo = ogrenci.OgrenciNo;
-        model.Eposta = ogrenci.Eposta;
         ModelState.Remove(nameof(model.OgrenciNo));
-        ModelState.Remove(nameof(model.Eposta));
         await db.FakulteyiDogrulaAsync(ModelState, model.FakulteId, nameof(model.FakulteId));
         if (!ModelState.IsValid)
         {

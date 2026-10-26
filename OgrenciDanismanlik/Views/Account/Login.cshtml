@@ -10,12 +10,13 @@
     <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3"></div>
         <div class="mb-3">
-            <label asp-for="Eposta" class="form-label"></label>
+            <label asp-for="KullaniciAdi" class="form-label"></label>
             <div class="input-group">
-                <span class="input-group-text bg-white"><i class="bi bi-envelope text-muted"></i></span>
-                <input asp-for="Eposta" class="form-control" autocomplete="username" placeholder="ornek@okul.edu.tr" autofocus />
+                <span class="input-group-text bg-white"><i class="bi bi-person text-muted"></i></span>
+                <input asp-for="KullaniciAdi" class="form-control" autocomplete="username" placeholder="Öğrenci no veya ad@selcuk.edu.tr" autofocus />
             </div>
-            <span asp-validation-for="Eposta" class="text-danger small"></span>
+            <div class="form-text">Öğrenciler öğrenci numarasıyla giriş yapar.</div>
+            <span asp-validation-for="KullaniciAdi" class="text-danger small"></span>
         </div>
         <div class="mb-3">
             <label asp-for="Sifre" class="form-label"></label>

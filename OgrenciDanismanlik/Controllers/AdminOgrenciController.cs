@@ -44,7 +44,7 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
         if (!ModelState.IsValid)
             return await FormuTekrarGoster(model);
 
-        var (sonuc, kullanici) = await hesaplar.OlusturAsync($"{model.Ad} {model.Soyad}", model.Eposta, model.Sifre!, Roller.Ogrenci);
+        var (sonuc, kullanici) = await hesaplar.OlusturAsync($"{model.Ad} {model.Soyad}", model.OgrenciNo.Trim(), model.Eposta, model.Sifre!, Roller.Ogrenci);
         if (!sonuc.Succeeded)
         {
             ModelState.IdentityHatalariniEkle(sonuc);
@@ -77,7 +77,6 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
             Bolum = ogrenci.Bolum,
             Sinif = ogrenci.Sinif,
             Telefon = ogrenci.Telefon,
-            Eposta = ogrenci.Eposta,
             DanismanId = ogrenci.DanismanId,
         });
     }
@@ -94,7 +93,8 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
         if (!ModelState.IsValid)
             return await FormuTekrarGoster(model);
 
-        var sonuc = await hesaplar.GuncelleAsync(ogrenci.Kullanici!, $"{model.Ad} {model.Soyad}", model.Eposta, model.Sifre);
+        // Numara değişirse giriş adı ve e-posta da onunla birlikte değişir.
+        var sonuc = await hesaplar.GuncelleAsync(ogrenci.Kullanici!, $"{model.Ad} {model.Soyad}", model.OgrenciNo.Trim(), model.Eposta, model.Sifre);
         if (!sonuc.Succeeded)
         {
             ModelState.IdentityHatalariniEkle(sonuc);
@@ -131,7 +131,6 @@ public class AdminOgrenciController(AppDbContext db, HesapServisi hesaplar) : Co
         ogrenci.Bolum = model.Bolum;
         ogrenci.Sinif = model.Sinif;
         ogrenci.Telefon = model.Telefon;
-        ogrenci.Eposta = model.Eposta;
         ogrenci.DanismanId = model.DanismanId;
     }
 

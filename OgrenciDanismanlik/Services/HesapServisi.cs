@@ -7,11 +7,12 @@ using OgrenciDanismanlik.Models;
 namespace OgrenciDanismanlik.Services;
 
 // Admin'in açtığı danışman / öğrenci hesaplarının Identity tarafı.
+// Giriş adı: öğrencide öğrenci no, danışmanda e-posta.
 public class HesapServisi(UserManager<Kullanici> kullaniciYoneticisi)
 {
-    public async Task<(IdentityResult Sonuc, Kullanici Kullanici)> OlusturAsync(string adSoyad, string eposta, string sifre, string rol)
+    public async Task<(IdentityResult Sonuc, Kullanici Kullanici)> OlusturAsync(string adSoyad, string kullaniciAdi, string eposta, string sifre, string rol)
     {
-        var kullanici = new Kullanici { UserName = eposta, Email = eposta, AdSoyad = adSoyad, EmailConfirmed = true };
+        var kullanici = new Kullanici { UserName = kullaniciAdi, Email = eposta, AdSoyad = adSoyad, EmailConfirmed = true };
         var sonuc = await kullaniciYoneticisi.CreateAsync(kullanici, sifre);
         if (sonuc.Succeeded)
             sonuc = await kullaniciYoneticisi.AddToRoleAsync(kullanici, rol);
@@ -19,7 +20,7 @@ public class HesapServisi(UserManager<Kullanici> kullaniciYoneticisi)
     }
 
     // yeniSifre boşsa şifre değişmez.
-    public async Task<IdentityResult> GuncelleAsync(Kullanici kullanici, string adSoyad, string eposta, string? yeniSifre)
+    public async Task<IdentityResult> GuncelleAsync(Kullanici kullanici, string adSoyad, string kullaniciAdi, string eposta, string? yeniSifre)
     {
         var sifreDegisecek = !string.IsNullOrWhiteSpace(yeniSifre);
 
@@ -36,7 +37,7 @@ public class HesapServisi(UserManager<Kullanici> kullaniciYoneticisi)
 
         kullanici.AdSoyad = adSoyad;
         kullanici.Email = eposta;
-        kullanici.UserName = eposta;
+        kullanici.UserName = kullaniciAdi;
         var sonuc = await kullaniciYoneticisi.UpdateAsync(kullanici);
         if (!sonuc.Succeeded || !sifreDegisecek)
             return sonuc;

@@ -9,7 +9,7 @@
         <div class="sayfa-basligi">
             <div>
                 <h1>@ViewData["Title"]</h1>
-                <p>Telefon numaranızı ve giriş e-postanızı güncelleyebilirsiniz.</p>
+                <p>Telefon numaranızı güncelleyebilirsiniz.</p>
             </div>
         </div>
 
@@ -22,10 +22,9 @@
                     <span asp-validation-for="Telefon" class="text-danger small"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Eposta" class="form-label"></label>
-                    <input asp-for="Eposta" class="form-control" autocomplete="email" />
-                    <div class="form-text">E-postanızı değiştirirseniz bundan sonra yeni adresle giriş yaparsınız. Şifreniz değişmez.</div>
-                    <span asp-validation-for="Eposta" class="text-danger small"></span>
+                    <label for="Eposta" class="form-label">E-posta</label>
+                    <input id="Eposta" value="@ViewData["Eposta"]" class="form-control" readonly tabindex="-1" />
+                    <div class="form-text">Okul e-postanız öğrenci numaranızdan otomatik oluşur. Giriş için öğrenci numaranızı kullanın.</div>
                 </div>
                 <p class="small text-muted">Numara, ad soyad, bölüm ve sınıf bilgilerinizde hata varsa danışmanınıza başvurun.</p>
                 <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>

@@ -5,10 +5,10 @@ namespace OgrenciDanismanlik.Models;
 
 public class GirisModel
 {
-    [Display(Name = "E-posta")]
+    // Öğrenciler numarasıyla, personel e-postasıyla girer.
+    [Display(Name = "Öğrenci no veya e-posta")]
     [Required(ErrorMessage = "{0} zorunludur.")]
-    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
-    public string Eposta { get; set; } = "";
+    public string KullaniciAdi { get; set; } = "";
 
     [Display(Name = "Şifre")]
     [Required(ErrorMessage = "{0} zorunludur.")]
@@ -63,6 +63,7 @@ public class DanismanFormModel
     [Display(Name = "E-posta (giriş adı)")]
     [Required(ErrorMessage = "{0} zorunludur.")]
     [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
+    [RegularExpression(@"^[^@\s]+@selcuk\.edu\.tr$", ErrorMessage = "E-posta @selcuk.edu.tr uzantılı olmalıdır.")]
     public string Eposta { get; set; } = "";
 
     // Eklerken zorunlu, düzenlerken boş bırakılırsa şifre değişmez.
@@ -78,6 +79,7 @@ public class OgrenciFormModel
     [Display(Name = "Öğrenci No")]
     [Required(ErrorMessage = "{0} zorunludur.")]
     [MaxLength(20, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    [RegularExpression(@"^\s*\d+\s*$", ErrorMessage = "{0} yalnızca rakamlardan oluşmalıdır.")]
     public string OgrenciNo { get; set; } = "";
 
     [Display(Name = "Ad")]
@@ -107,10 +109,9 @@ public class OgrenciFormModel
     [MaxLength(20, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Telefon { get; set; }
 
-    [Display(Name = "E-posta (giriş adı)")]
-    [Required(ErrorMessage = "{0} zorunludur.")]
-    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
-    public string Eposta { get; set; } = "";
+    // Formdan gelmez; numaradan türetilip salt okunur gösterilir.
+    [Display(Name = "E-posta")]
+    public string Eposta => Epostalar.Ogrenci(OgrenciNo);
 
     [Display(Name = "Şifre")]
     [DataType(DataType.Password)]
@@ -126,11 +127,6 @@ public class OgrenciIletisimModel
     [Display(Name = "Telefon")]
     [MaxLength(20, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Telefon { get; set; }
-
-    [Display(Name = "E-posta (giriş adı)")]
-    [Required(ErrorMessage = "{0} zorunludur.")]
-    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
-    public string Eposta { get; set; } = "";
 }
 
 public class OgrenciDetayModel

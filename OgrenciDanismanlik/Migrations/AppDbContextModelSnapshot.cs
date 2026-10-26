@@ -494,11 +494,6 @@ namespace OgrenciDanismanlik.Migrations
                     b.Property<int?>("DanismanId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Eposta")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
                     b.Property<int?>("FakulteId")
                         .HasColumnType("int");
 

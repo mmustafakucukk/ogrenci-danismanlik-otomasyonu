@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OgrenciDanismanlik.Models;
 
@@ -30,8 +31,9 @@ public class Ogrenci
     [MaxLength(20)]
     public string? Telefon { get; set; }
 
-    [MaxLength(256)]
-    public string Eposta { get; set; } = "";
+    // Veritabanında tutulmaz; her zaman öğrenci numarasından oluşur.
+    [NotMapped]
+    public string Eposta => Epostalar.Ogrenci(OgrenciNo);
 
     public int? DanismanId { get; set; }
     public Danisman? Danisman { get; set; }

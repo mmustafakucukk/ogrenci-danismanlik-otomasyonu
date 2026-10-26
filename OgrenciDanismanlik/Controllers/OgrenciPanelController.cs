@@ -8,13 +8,9 @@ using OgrenciDanismanlik.Services;
 
 namespace OgrenciDanismanlik.Controllers;
 
-// Öğrenci kendi kaydını görür; yalnızca iletişim bilgilerini (telefon, e-posta) değiştirebilir.
+// Öğrenci kendi kaydını görür; yalnızca telefonunu değiştirebilir (e-posta numaradan otomatik oluşur).
 [Authorize(Roles = Roller.Ogrenci)]
-public class OgrenciPanelController(
-    AppDbContext db,
-    UserManager<Kullanici> kullaniciYoneticisi,
-    SignInManager<Kullanici> girisYoneticisi,
-    HesapServisi hesaplar) : Controller
+public class OgrenciPanelController(AppDbContext db, UserManager<Kullanici> kullaniciYoneticisi) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -43,7 +39,8 @@ public class OgrenciPanelController(
         if (ogrenci is null)
             return NotFound();
 
-        return View(new OgrenciIletisimModel { Telefon = ogrenci.Telefon, Eposta = ogrenci.Eposta });
+        ViewData["Eposta"] = ogrenci.Eposta;
+        return View(new OgrenciIletisimModel { Telefon = ogrenci.Telefon });
     }
 
     [HttpPost]
@@ -53,37 +50,21 @@ public class OgrenciPanelController(
         if (ogrenci is null)
             return NotFound();
         if (!ModelState.IsValid)
-            return View(model);
-
-        var kullanici = ogrenci.Kullanici!;
-        var epostaDegisti = kullanici.Email != model.Eposta;
-        if (epostaDegisti)
         {
-            var sonuc = await hesaplar.GuncelleAsync(kullanici, kullanici.AdSoyad, model.Eposta, yeniSifre: null);
-            if (!sonuc.Succeeded)
-            {
-                ModelState.IdentityHatalariniEkle(sonuc);
-                return View(model);
-            }
+            ViewData["Eposta"] = ogrenci.Eposta;
+            return View(model);
         }
 
         ogrenci.Telefon = model.Telefon;
-        ogrenci.Eposta = model.Eposta;
         await db.SaveChangesAsync();
 
-        // Giriş adı değiştiği için oturum çerezini yeni adla yenile.
-        if (epostaDegisti)
-            await girisYoneticisi.RefreshSignInAsync(kullanici);
-
-        TempData["Mesaj"] = epostaDegisti
-            ? $"Bilgileriniz güncellendi. Bundan sonra {model.Eposta} adresiyle giriş yapacaksınız."
-            : "Bilgileriniz güncellendi.";
+        TempData["Mesaj"] = "Bilgileriniz güncellendi.";
         return RedirectToAction(nameof(Index));
     }
 
     private Task<Ogrenci?> KendiKaydimAsync()
     {
         var kullaniciId = kullaniciYoneticisi.GetUserId(User);
-        return db.Ogrenciler.Include(o => o.Kullanici).FirstOrDefaultAsync(o => o.KullaniciId == kullaniciId);
+        return db.Ogrenciler.FirstOrDefaultAsync(o => o.KullaniciId == kullaniciId);
     }
 }

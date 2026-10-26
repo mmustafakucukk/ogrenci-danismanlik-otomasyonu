@@ -24,7 +24,7 @@ public static class SeedData
         if ((await kullaniciYoneticisi.GetUsersInRoleAsync(Roller.Admin)).Count > 0)
             return;
 
-        var eposta = ayarlar["VarsayilanAdmin:Eposta"] ?? "admin@okul.edu.tr";
+        var eposta = ayarlar["VarsayilanAdmin:Eposta"] ?? "admin@selcuk.edu.tr";
         var sifre = ayarlar["VarsayilanAdmin:Sifre"] ?? "Admin123!";
         var admin = new Kullanici { UserName = eposta, Email = eposta, AdSoyad = "Sistem Yöneticisi", EmailConfirmed = true };
 
